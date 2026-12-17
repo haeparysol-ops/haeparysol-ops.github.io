@@ -34,3 +34,57 @@ content:
       - { name: cover, label: 표지, type: image }
       - { name: print_url, label: 교보문고 종이책 주소, type: string }
       - { name: ebook_url, label: 교보문고 전자책 주소, type: string }
+  - name: notes
+    label: NOTES · 작가의 글
+    type: collection
+    path: notes
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, posted]
+      primary: title
+      sort: [posted, title]
+    fields:
+      - { name: layout, type: string, hidden: true, default: entry }
+      - { name: area, type: string, hidden: true, default: notes }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: posted, label: 게시일, type: date, required: true }
+      - { name: summary, label: 목록에 보일 짧은 소개, type: text }
+      - { name: cover, label: 대표 이미지, type: image }
+      - { name: alt, label: 이미지 설명, type: string }
+      - { name: body, label: 본문, type: rich-text, required: true }
+  - name: works
+    label: WORKS · 창작 작품
+    type: collection
+    path: works
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, posted]
+      primary: title
+      sort: [posted, title]
+    fields:
+      - { name: layout, type: string, hidden: true, default: entry }
+      - { name: area, type: string, hidden: true, default: works }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: posted, label: 게시일, type: date, required: true }
+      - { name: summary, label: 목록에 보일 짧은 소개, type: text }
+      - { name: cover, label: 대표 이미지, type: image }
+      - { name: alt, label: 이미지 설명, type: string }
+      - { name: body, label: 본문, type: rich-text, required: true }
+  - name: news
+    label: NEWS · 소식과 보도
+    type: collection
+    path: news
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, posted]
+      primary: title
+      sort: [posted, title]
+    fields:
+      - { name: layout, type: string, hidden: true, default: entry }
+      - { name: area, type: string, hidden: true, default: news }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: posted, label: 게시일, type: date, required: true }
+      - { name: summary, label: 목록에 보일 짧은 소개, type: text }
+      - { name: cover, label: 대표 이미지, type: image }
+      - { name: alt, label: 이미지 설명, type: string }
+      - { name: body, label: 본문, type: rich-text, required: true }
