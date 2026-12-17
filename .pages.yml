@@ -1,0 +1,19 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: home
+    label: 김해솔 홈페이지
+    type: file
+    path: _data/home.yml
+    fields:
+      - { name: line1, label: 첫 화면 문장 1, type: string, required: true }
+      - { name: line2, label: 첫 화면 문장 2, type: string }
+      - { name: line3, label: 첫 화면 문장 3, type: string }
+      - { name: book, label: 작품명, type: string, required: true }
+      - { name: about, label: 작가와 출판사 소개, type: text }
+      - { name: books, label: 도서 안내, type: text }
+      - { name: works, label: 작품 안내, type: text }
+      - { name: notes, label: 작가의 글 안내, type: text }
+      - { name: news, label: 소식 안내, type: text }
+      - { name: contact, label: 문의 안내, type: text }

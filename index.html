@@ -1,4 +1,7 @@
-﻿<!doctype html>
+---
+layout: null
+---
+<!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김해솔 — Kim Haesol</title>
 <meta name="description" content="소설과 동화를 쓰는 김해솔 작가의 공식 홈페이지. 작품과 작가의 글, 출판사 해파리 소식을 전합니다.">
@@ -10,12 +13,12 @@
 <main><figure>
 <svg viewBox="0 0 80 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
 <g transform="rotate(-13 40 44)"><path d="M6 42C6 0 70 -6 74 42Q65 50 57 42Q49 50 40 42Q31 50 23 42Q14 50 6 42ZM23 42Q22 20 40 11Q56 18 57 42M40 11V42M16 46C32 60 4 65 19 81M28 46C44 63 15 70 32 94M42 46C28 68 60 70 43 89M53 46C68 60 44 67 61 80M65 46Q59 57 70 66"/></g></svg>
-<blockquote><span>신은 성스러고 숭고한 존재가 아닙니다.</span> <span>그저 오늘의 당신을 살리는 존재일 뿐이죠.</span> <span>그래서 매일 바뀌기도 하고요.</span></blockquote>
-<figcaption>『슬라임도살자 본풀이』 중에서</figcaption></figure>
+<blockquote><span>{{ site.data.home.line1 | escape }}</span> <span>{{ site.data.home.line2 | escape }}</span> <span>{{ site.data.home.line3 | escape }}</span></blockquote>
+<figcaption>『{{ site.data.home.book | escape }}』 중에서</figcaption></figure>
 <article hidden><h1></h1><p></p><a href="#home">← HOME</a></article></main>
 <footer><a href="#about">해파리 &nbsp; HAEPARY</a><span>© KIM HAESOL</span></footer>
 <script>
-const q=s=>document.querySelector(s), pages={about:'김해솔은 소설과 동화를 씁니다. 1인 출판사 해파리를 운영하며 자신의 작품을 출간합니다.',books:'출간 도서 3권과 출간 예정작 2권의 소개를 준비하고 있습니다.',works:'단편소설과 미출간 작품을 소개할 공간입니다.',notes:'작가의 단상과 에세이를 준비하고 있습니다.',news:'신간과 행사 소식, 인터뷰와 서평을 전할 공간입니다.',contact:'문의처와 소셜 미디어 링크를 준비하고 있습니다.'};
+const q=s=>document.querySelector(s), pages={about:{{ site.data.home.about | jsonify | replace: '<', '\u003c' }},books:{{ site.data.home.books | jsonify | replace: '<', '\u003c' }},works:{{ site.data.home.works | jsonify | replace: '<', '\u003c' }},notes:{{ site.data.home.notes | jsonify | replace: '<', '\u003c' }},news:{{ site.data.home.news | jsonify | replace: '<', '\u003c' }},contact:{{ site.data.home.contact | jsonify | replace: '<', '\u003c' }}};
 function menu(open){q('nav').classList.toggle('open',open);q('button').setAttribute('aria-expanded',open);q('button').textContent=open?'CLOSE':'MENU'}
 q('button').onclick=()=>menu(!q('nav').classList.contains('open'));
 q('nav').onclick=()=>menu(false);
