@@ -12,8 +12,25 @@ content:
       - { name: line3, label: 첫 화면 문장 3, type: string }
       - { name: book, label: 작품명, type: string, required: true }
       - { name: about, label: 작가와 출판사 소개, type: text }
-      - { name: books, label: 도서 안내, type: text }
+      - { name: books, label: 도서 안내 (예비 문구), type: text }
       - { name: works, label: 작품 안내, type: text }
       - { name: notes, label: 작가의 글 안내, type: text }
       - { name: news, label: 소식 안내, type: text }
       - { name: contact, label: 문의 안내, type: text }
+  - name: books
+    label: 도서 관리
+    type: collection
+    path: books
+    filename: "{fields.slug}.md"
+    fields:
+      - { name: layout, type: string, default: book, hidden: true }
+      - { name: slug, label: 주소용 영문 이름, type: string, required: true }
+      - { name: title, label: 도서명, type: string, required: true }
+      - { name: publisher, label: 출판사, type: string, required: true }
+      - { name: published_on, label: 종이책 발행일, type: date, required: true }
+      - { name: illustrator, label: 그림, type: string }
+      - { name: isbn, label: 종이책 ISBN, type: string }
+      - { name: summary, label: 소개, type: text }
+      - { name: cover, label: 표지, type: image }
+      - { name: print_url, label: 교보문고 종이책 주소, type: string }
+      - { name: ebook_url, label: 교보문고 전자책 주소, type: string }
