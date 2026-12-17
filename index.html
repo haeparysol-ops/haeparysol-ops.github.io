@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김해솔 — Kim Haesol</title>
+<meta name="description" content="소설과 동화를 쓰는 김해솔 작가의 공식 홈페이지. 작품과 작가의 글, 출판사 해파리 소식을 전합니다.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf9;color:#171717;font:14px Arial,"Malgun Gothic",sans-serif;word-break:keep-all}a{color:inherit;text-decoration:none}a:hover,button:hover{text-decoration:underline;text-underline-offset:6px}header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between}header,footer{margin:0 5vw;padding:27px 0}header{border-bottom:1px solid #222;position:relative}.brand{gap:14px;font:bold 25px Batang,serif;letter-spacing:.08em}.brand small,nav,footer,button{font:11px Arial,sans-serif;letter-spacing:.13em}nav{gap:2.3vw}button{background:none;border:0;color:inherit;cursor:pointer;display:none}main{min-height:calc(100svh - 157px);display:grid;place-items:center;padding:60px 6vw}figure{margin:0;text-align:center}svg{width:62px;height:76px;margin-bottom:4vh}blockquote{margin:0;font:clamp(23px,2.2vw,39px)/1.9 Batang,"AppleMyungjo","Noto Serif KR",serif;letter-spacing:-.035em}blockquote span{display:block;text-wrap:balance}figcaption{margin-top:5vh;font-size:14px;letter-spacing:.05em}footer{border-top:1px solid #ccc;color:#555}article{width:min(640px,100%);font:18px/1.95 Batang,serif}h1{font:normal 38px Georgia,serif}article a{font:12px Arial;letter-spacing:.1em;border-bottom:1px solid} [hidden]{display:none}
+@media(max-width:800px){header,footer{padding:21px 0;margin:0 6vw}.brand{font-size:21px}.brand small,footer{font-size:10px}button{display:block;padding:10px 0 10px 15px}nav{display:none;position:absolute;top:100%;background:#fafaf9;width:100%;padding:24px 0;grid-template-columns:1fr 1fr;border-block:1px solid;gap:0}nav.open{display:grid}nav a{padding:15px}main{min-height:calc(100svh - 139px);padding:40px 5vw}blockquote{font-size:clamp(18px,5vw,24px);line-height:1.75}blockquote span+span{margin-top:.65em}svg{width:50px}figcaption{font-size:13px}}
+</style>
+<header><a class="brand" href="#home">김해솔 <small>KIM HAESOL</small></a><button aria-controls="nav" aria-expanded="false">MENU</button><nav id="nav"><a href="#about">ABOUT</a><a href="#books">BOOKS</a><a href="#works">WORKS</a><a href="#notes">NOTES</a><a href="#news">NEWS</a><a href="#contact">CONTACT</a></nav></header>
+<main><figure>
+<svg viewBox="0 0 80 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+<g transform="rotate(-13 40 44)"><path d="M6 42C6 0 70 -6 74 42Q65 50 57 42Q49 50 40 42Q31 50 23 42Q14 50 6 42ZM23 42Q22 20 40 11Q56 18 57 42M40 11V42M16 46C32 60 4 65 19 81M28 46C44 63 15 70 32 94M42 46C28 68 60 70 43 89M53 46C68 60 44 67 61 80M65 46Q59 57 70 66"/></g></svg>
+<blockquote><span>신은 성스러고 숭고한 존재가 아닙니다.</span> <span>그저 오늘의 당신을 살리는 존재일 뿐이죠.</span> <span>그래서 매일 바뀌기도 하고요.</span></blockquote>
+<figcaption>『슬라임도살자 본풀이』 중에서</figcaption></figure>
+<article hidden><h1></h1><p></p><a href="#home">← HOME</a></article></main>
+<footer><a href="#about">해파리 &nbsp; HAEPARY</a><span>© KIM HAESOL</span></footer>
+<script>
+const q=s=>document.querySelector(s), pages={about:'김해솔은 소설과 동화를 씁니다. 1인 출판사 해파리를 운영하며 자신의 작품을 출간합니다.',books:'출간 도서 3권과 출간 예정작 2권의 소개를 준비하고 있습니다.',works:'단편소설과 미출간 작품을 소개할 공간입니다.',notes:'작가의 단상과 에세이를 준비하고 있습니다.',news:'신간과 행사 소식, 인터뷰와 서평을 전할 공간입니다.',contact:'문의처와 소셜 미디어 링크를 준비하고 있습니다.'};
+function menu(open){q('nav').classList.toggle('open',open);q('button').setAttribute('aria-expanded',open);q('button').textContent=open?'CLOSE':'MENU'}
+q('button').onclick=()=>menu(!q('nav').classList.contains('open'));
+q('nav').onclick=()=>menu(false);
+onkeydown=e=>{if(e.key==='Escape')menu(false)};
+function show(){let k=location.hash.slice(1),ok=Object.hasOwn(pages,k);menu(false);q('figure').hidden=ok;q('article').hidden=!ok;q('h1').textContent=k.toUpperCase();q('p').textContent=ok?pages[k]:''}
+onhashchange=show;show()
+</script></html>
