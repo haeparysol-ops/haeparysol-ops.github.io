@@ -1,4 +1,5 @@
 ---
+cover: /dfa36b2f0b8ff4e3.jpg
 layout: "book"
 slug: "slime"
 title: "슬라임도살자 본풀이"
