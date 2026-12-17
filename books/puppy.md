@@ -1,4 +1,5 @@
 ---
+cover: /1f7bf70f8afc2fda.jpg
 layout: "book"
 slug: "puppy"
 title: "고양이가 되고 싶은 강아지"
