@@ -1,4 +1,5 @@
 ---
+cover: /f9f28323506f0160.jpg
 layout: "book"
 slug: "juniper"
 title: "노간주나무"
