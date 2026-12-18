@@ -8,6 +8,13 @@ layout: null
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김해솔 — Kim Haesol</title>
 <meta name="description" content="김해솔 작가의 공식 홈페이지. 소설과 동화, 작가의 글과 소식, 1인 출판사 해파리를 소개합니다.">
+<link rel="canonical" href="https://kimhaesol.com/">
+<meta property="og:title" content="김해솔 — Kim Haesol">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://kimhaesol.com/">
+<meta property="og:description" content="김해솔 작가의 소개와 작품, 출판사 해파리의 소식">
+{% if site.data.home.portrait %}<meta property="og:image" content="{{ site.data.home.portrait | absolute_url | escape }}">{% endif %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://kimhaesol.com/","mainEntity":{"@type":"Person","@id":"https://kimhaesol.com/#author","name":"김해솔","alternateName":"Kim Haesol","url":"https://kimhaesol.com/","jobTitle":"작가"}}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:white;color:#131313;font:15px/1.85 "Helvetica Neue",Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;min-height:100svh}
@@ -60,14 +67,14 @@ figure{margin-top:32px}
 {% assign home = site.data.home %}
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="#{{ item }}">{{ item | upcase }}</a>{% endfor %}</nav></header>
 <main>
-<section data-page="home">
+<section data-page="home" hidden>
 <svg viewBox="0 0 100 115" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
 <g transform="translate(10 6) rotate(-13 40 44)"><path d="M6 42C6 0 70 -6 74 42Q65 50 57 42Q49 50 40 42Q31 50 23 42Q14 50 6 42ZM23 42Q22 20 40 11Q56 18 57 42M40 11V42M16 46C32 60 4 65 19 81M28 46C44 63 15 70 32 94M42 46C28 68 60 70 43 89M53 46C68 60 44 67 61 80M65 46Q59 57 70 66"/></g></svg>
 <h1><a href="#about"><span>김해솔</span>Kim Haesol</a></h1>
 <figure><blockquote><span>{{ home.line1 | escape }}</span> <span>{{ home.line2 | escape }}</span> <span>{{ home.line3 | escape }}</span></blockquote>
 <figcaption>『{{ home.book | escape }}』 중에서</figcaption></figure>
 </section>
-<section data-page="about" class="profile" hidden>
+<section data-page="about" class="profile">
 {% if home.portrait and home.portrait != '' %}<img src="{{ home.portrait | escape }}" alt="김해솔 작가">{% endif %}
 <h2>김해솔</h2>
 <div class="copy">{{ home.roles | escape }}</div>
@@ -97,11 +104,11 @@ figure{margin-top:32px}
 {% endfor %}
 <section data-page="contact" hidden><h2>CONTACT</h2><div class="copy">{{ home.contact | escape }}</div></section>
 </main>
-<footer><a href="#about">해파리　HAEPARY</a><a href="#home" aria-label="첫 화면">© Kim Haesol</a></footer>
+<footer><a href="#about">해파리　HAEPARY</a><a href="#home" aria-label="작품 속 문장">© Kim Haesol</a></footer>
 <script>
 const sections=[...document.querySelectorAll('main section')];
 function render(){
- const current=sections.find(el=>el.dataset.page===location.hash.slice(1))||sections[0];
+ const current=sections.find(el=>el.dataset.page===location.hash.slice(1))||document.querySelector('section[data-page="about"]');
  for(const el of sections)el.hidden=el!==current;
  for(const link of document.querySelectorAll('nav a')){
  if(link.hash==='#'+current.dataset.page)link.setAttribute('aria-current','page');
