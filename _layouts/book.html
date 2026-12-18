@@ -1,11 +1,44 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
 <title>{{ page.title | escape }} — 김해솔</title><meta name="description" content="{{ page.summary | escape }}"><link rel="canonical" href="{{ page.url | absolute_url }}">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":{{ page.title | jsonify | replace: '<', '\u003c' }},"author":{"@id":"https://kimhaesol.com/#author","@type":"Person","name":"김해솔"},"publisher":{"@type":"Organization","name":{{ page.publisher | jsonify | replace: '<', '\u003c' }}},"isbn":{{ page.isbn | jsonify }},"datePublished":"{{ page.published_on | date: '%Y-%m-%d' }}","inLanguage":"ko","url":"{{ page.url | absolute_url }}"}</script>
-<style>body{background:#fafaf9;color:#171717;max-width:680px;margin:0 auto;padding:5vh 7vw;font:17px/1.95 Batang,serif;word-break:keep-all}header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid;padding:16px 0;font:13px Arial;letter-spacing:.1em}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}main{margin:10vh 0}h1{font:normal clamp(30px,5vw,46px)/1.4 Batang,serif;margin:12px 0}small,aside{font:14px/2 Arial;color:#555}p{margin:36px 0}footer{border-top:1px solid;border-bottom:0;flex-wrap:wrap;gap:16px}img{max-width:45%;margin-bottom:24px;display:block}</style>
-<header><a href="/">김해솔　KIM HAESOL</a><a href="/#books">← BOOKS</a></header><main>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#131313;font:15px/1.85 "Helvetica Neue",Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;min-height:100svh}
+a{color:inherit;text-decoration:none}
+a:hover,a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+nav{display:flex;justify-content:space-between;max-width:820px;margin:24px auto 0;padding:0 24px;font-size:14px;line-height:1.6}
+nav a{padding:13px 0}
+
+main{width:min(86%,772px);margin:auto;padding:clamp(60px,11vh,135px) 0}
+article{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:clamp(42px,6vw,85px)}
+img{width:100%;height:auto;display:block}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.35;letter-spacing:-.045em;margin:12px 0 8px}
+small,time,footer{font-size:13px;color:#555}
+p{margin:28px 0;line-height:1.95;text-wrap:pretty}
+.links{display:flex;gap:12px 24px;flex-wrap:wrap;margin:0 0 20px;font-size:14px}
+.links a{border-bottom:1px solid}
+.links a:hover{text-decoration:none;color:#666}
+footer{text-align:center;padding:24px 0 40px}
+@media(max-width:660px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;text-align:center;padding:0 6px;margin-top:12px}
+nav a{padding:12px 0}
+main{max-width:420px;padding:42px 0}
+article{display:block}
+img{width:60%;margin:0 auto 36px}
+}
+</style></head><body>
+{% assign menus = "about,books,works,news,notes,contact" | split: "," %}
+<header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
+<main><article>
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.title | escape }} 표지">{% endif %}
-<small>{{ page.publisher | escape }}　·　{{ page.published_on | date: '%Y.%m.%d' }}</small><h1>{{ page.title | escape }}</h1>김해솔 글{% if page.illustrator and page.illustrator != '' %}　·　{{ page.illustrator | escape }} 그림{% endif %}
-<p>{{ page.summary | escape | newline_to_br }}</p><aside>ISBN　{{ page.isbn | escape }}</aside></main>
-<footer>{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}">교보문고 종이책 ↗</a>{% endif %}{% if page.ebook_url contains 'https://' %}<a href="{{ page.ebook_url | escape }}">교보문고 전자책 ↗</a>{% endif %}</footer></html>
+<div{% unless page.cover %} style="grid-column:1/-1"{% endunless %}>
+<small>{{ page.publisher | escape }}　·　<time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }}</time> 출간</small>
+<h1>{{ page.title | escape }}</h1>
+<a href="/#about">김해솔</a> 글{% if page.illustrator and page.illustrator != '' %}　·　{{ page.illustrator | escape }} 그림{% endif %}
+<p>{{ page.summary | escape | newline_to_br }}</p>
+<div class="links">{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}">교보문고 종이책 ↗</a>{% endif %}{% if page.ebook_url contains 'https://' %}<a href="{{ page.ebook_url | escape }}">교보문고 전자책 ↗</a>{% endif %}</div>
+{% if page.isbn and page.isbn != '' %}<small>ISBN　{{ page.isbn | escape }}</small>{% endif %}
+</div></article></main>
+<footer><a href="/#books">← BOOKS 목록</a></footer></body></html>
