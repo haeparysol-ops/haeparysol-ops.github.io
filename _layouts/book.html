@@ -81,6 +81,12 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 </article></main>
 <footer><a href="/#books">← BOOKS 목록</a></footer>
 <script>
+// Keep the build identifier for fetching, but share the permanent book URL.
+const bookAddress = new URL(location.href);
+if (/^\d+$/.test(bookAddress.searchParams.get('v') || '')) {
+  bookAddress.searchParams.delete('v');
+  history.replaceState(history.state, '', bookAddress.href);
+}
 for(const el of document.querySelectorAll('.copy[id]')){
  const btn=document.createElement('button');
  btn.setAttribute('aria-controls',el.id);
