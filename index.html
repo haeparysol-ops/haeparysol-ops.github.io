@@ -43,6 +43,7 @@ footer{text-align:center;font-size:12px;padding:35px 0;color:#555;letter-spacing
 .profile ul{list-style:none;padding:0;margin:0;font-size:14px}
 .profile li{margin:5px auto;text-wrap:balance}
 .profile address{font-style:normal;margin-top:36px}
+.contact address{margin-top:0}
 .profile address a{display:inline-block;margin:0 8px;text-decoration:underline;text-underline-offset:4px}
 .profile address div{margin-top:8px;font-size:14px}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
@@ -89,14 +90,15 @@ figure{margin-top:32px}
 <h3>수상</h3>
 {% assign honors = home.honors | newline_to_br | split: '<br />' %}
 <ul>{% for award in honors %}<li>{{ award | strip | escape }}</li>{% endfor %}</ul>
-<address>
+{% capture online_contact %}<address>
 <a href="mailto:{{ home.email | escape }}">{{ home.email | escape }}</a>
 <div class="social"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
 {% assign networks = home.contact | newline_to_br | split: '<br />' %}
 {% for network in networks %}{% assign url = network | strip %}{% if url contains 'https://www.instagram.com/' %}
 <a href="{{ url | escape }}" target="_blank" rel="noopener noreferrer">{% if url contains 'haepary_books' %}출판사{% else %}작가{% endif %}<span class="sr"> 인스타그램</span></a>
 {% endif %}{% endfor %}</div>
-</address>
+</address>{% endcapture %}
+{{ online_contact }}
 </section>
 <section data-page="books" hidden><h2>BOOKS</h2><div class="shelf">
 {% assign books = site.pages | where: "layout", "book" | sort: "published_on" | reverse %}
@@ -118,7 +120,13 @@ figure{margin-top:32px}
 {% else %}<div class="copy">{{ home[area] | escape }}</div>{% endfor %}
 </section>
 {% endfor %}
-<section data-page="contact" hidden><h2>CONTACT</h2><div class="copy">{{ home.contact | escape }}</div></section>
+<section data-page="contact" class="profile contact" hidden>
+<h2>CONTACT</h2>
+<h3>온라인</h3>
+{{ online_contact }}
+<h3>오프라인</h3>
+<div>플랫폼P 입주 중</div>
+</section>
 </main>
 <footer><a href="/">© Kim Haesol</a></footer>
 <script>
