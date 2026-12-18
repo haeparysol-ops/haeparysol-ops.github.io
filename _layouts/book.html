@@ -11,34 +11,88 @@ a:hover,a[aria-current]{text-decoration:underline;text-underline-offset:6px;text
 nav{display:flex;justify-content:space-between;max-width:820px;margin:24px auto 0;padding:0 24px;font-size:14px;line-height:1.6}
 nav a{padding:13px 0}
 
-main{width:min(86%,772px);margin:auto;padding:clamp(60px,11vh,135px) 0}
-article{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:clamp(42px,6vw,85px)}
+
+main{width:min(82%,1105px);margin:0 auto;counter-reset:part}
+.hero{display:grid;grid-template-columns:286fr 440fr;gap:8%;max-width:790px;margin:104px auto 128px}
 img{width:100%;height:auto;display:block}
-h1{font-size:clamp(28px,3vw,36px);line-height:1.35;letter-spacing:-.045em;margin:12px 0 8px}
-small,time,footer{font-size:13px;color:#555}
-p{margin:28px 0;line-height:1.95;text-wrap:pretty}
-.links{display:flex;gap:12px 24px;flex-wrap:wrap;margin:0 0 20px;font-size:14px}
-.links a{border-bottom:1px solid}
-.links a:hover{text-decoration:none;color:#666}
-footer{text-align:center;padding:24px 0 40px}
+h1{font-size:30px;letter-spacing:-.04em;line-height:1.3;margin:5px 0}
+small,time,footer,.stores,.press{font-size:13px}
+time,small{color:#606060}
+p{margin:20px 0}
+.stores{display:flex;flex-wrap:wrap;gap:8px 18px}
+.press{display:inline-block;margin-top:24px}
+section{display:grid;grid-template-columns:22% 1fr;border-top:1px solid #c5c5c5;padding:52px 0 64px;counter-increment:part}
+h2{margin:0;font-size:18px;line-height:1.4}
+h2:before{content:counter(part,decimal-leading-zero);display:block;font:12px Arial;margin-bottom:5px;color:#666}
+.copy{max-width:660px;line-height:1.95;white-space:pre-line;text-wrap:pretty}
+dl{display:grid;grid-template-columns:88px auto;margin:0;gap:7px}
+dd{margin:0}dt{color:#666}
+button{cursor:pointer;border:0;background:none;padding:10px 0;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+.closed{max-height:9.75em;overflow:hidden;mask-image:linear-gradient(black 72%,transparent)}
+footer{text-align:center;padding:35px 0 55px}
 @media(max-width:660px){
 nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;text-align:center;padding:0 6px;margin-top:12px}
-nav a{padding:12px 0}
-main{max-width:420px;padding:42px 0}
-article{display:block}
-img{width:60%;margin:0 auto 36px}
+main{width:87%}.hero,section{display:block}.hero{margin:40px auto 64px}
+img{width:65%;max-width:260px;margin:0 auto 35px}
+h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{display:inline;margin-right:10px}
 }
 </style></head><body>
 {% assign menus = "about,books,works,news,notes,contact" | split: "," %}
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
+
+{% capture stores %}<div class="stores">
+{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}">교보문고 종이책 ↗</a>{% endif %}
+{% if page.aladin_url contains 'https://' %}<a href="{{ page.aladin_url | escape }}">알라딘 ↗</a>{% endif %}
+{% if page.yes24_url contains 'https://' %}<a href="{{ page.yes24_url | escape }}">예스24 ↗</a>{% endif %}
+{% if page.ebook_url contains 'https://' %}<a href="{{ page.ebook_url | escape }}">교보문고 전자책 ↗</a>{% endif %}
+</div>{% endcapture %}
 <main><article>
+<div class="hero">
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.title | escape }} 표지">{% endif %}
-<div{% unless page.cover %} style="grid-column:1/-1"{% endunless %}>
-<small>{{ page.publisher | escape }}　·　<time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }}</time> 출간</small>
+<div><time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }} 출간</time>
 <h1>{{ page.title | escape }}</h1>
-<a href="/#about">김해솔</a> 글{% if page.illustrator and page.illustrator != '' %}　·　{{ page.illustrator | escape }} 그림{% endif %}
-<p>{{ page.summary | escape | newline_to_br }}</p>
-<div class="links">{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}">교보문고 종이책 ↗</a>{% endif %}{% if page.ebook_url contains 'https://' %}<a href="{{ page.ebook_url | escape }}">교보문고 전자책 ↗</a>{% endif %}</div>
-{% if page.isbn and page.isbn != '' %}<small>ISBN　{{ page.isbn | escape }}</small>{% endif %}
-</div></article></main>
-<footer><a href="/#books">← BOOKS 목록</a></footer></body></html>
+<div>{{ page.tagline | escape }}</div><small>{{ page.original_title | escape }}</small>
+<p><a href="/#about">김해솔</a> 지음{% if page.illustrator and page.illustrator != '' %}<br>{{ page.illustrator | escape }} 그림{% endif %}</p>
+<p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}
+{% if page.press_url contains 'https://' %}<a class="press" href="{{ page.press_url | escape }}">보도자료 ↗</a>{% endif %}
+</div></div>
+{% assign part = page.intro | strip %}
+{% if part != '' %}<section><h2>책 소개</h2><div><div id="intro" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+{% assign part = page.contents | strip %}
+{% if part != '' %}<section><h2>목차</h2><div><div id="contents" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+{% assign part = page.author_bio | default: site.data.home.about | strip %}
+{% if part != '' %}<section><h2>작가 소개</h2><div><div id="author_bio" class="copy"><strong>김해솔</strong><br>{{ part | escape }}</div></div></section>{% endif %}
+{% assign part = page.artist_bio | strip %}
+{% if part != '' %}<section><h2>그림 작가 소개</h2><div><div id="artist_bio" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+{% assign part = page.translator_bio | strip %}
+{% if part != '' %}<section><h2>번역자 소개</h2><div><div id="translator_bio" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+{% assign part = page.praise | strip %}
+{% if part != '' %}<section><h2>추천사</h2><div><div id="praise" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+<section><h2>도서 정보</h2><div><dl>
+<dt>제목</dt><dd>{{ page.title | escape }}</dd>
+<dt>글</dt><dd>김해솔</dd>
+{% if page.illustrator and page.illustrator != '' %}<dt>그림</dt><dd>{{ page.illustrator | escape }}</dd>{% endif %}
+<dt>출판사</dt><dd>{{ page.publisher | escape }}</dd>
+<dt>출간일</dt><dd>{{ page.published_on | date: '%Y.%m.%d' }}</dd>
+{% if page.isbn %}<dt>ISBN</dt><dd>{{ page.isbn | escape }}</dd>{% endif %}
+</dl><div class="copy">{{ page.specs | escape }}</div></div></section>
+<section><h2>구매 안내</h2>{{ stores }}</section>
+{% if page.press_url contains 'https://' %}<section><h2>보도자료</h2><a href="{{ page.press_url | escape }}">보도자료 보기 ↗</a></section>{% endif %}
+</article></main>
+<footer><a href="/#books">← BOOKS 목록</a></footer>
+<script>
+for(const el of document.querySelectorAll('.copy[id]')){
+ const btn=document.createElement('button');
+ btn.setAttribute('aria-controls',el.id);
+ el.after(btn);
+ function show(open){
+ el.classList.toggle('closed',!open);
+ btn.textContent=open?'접기':'더 보기';
+ btn.setAttribute('aria-expanded',String(open));
+ }
+ show(false);
+ const fit=()=>{btn.hidden=el.scrollHeight<=parseFloat(getComputedStyle(el).lineHeight)*5+1;if(btn.hidden)el.classList.remove('closed');else if(btn.getAttribute('aria-expanded')==='false')el.classList.add('closed')};
+ fit();window.addEventListener('resize',fit);
+ btn.onclick=()=>show(el.classList.contains('closed'));
+}
+</script></body></html>
