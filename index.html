@@ -27,7 +27,15 @@ figcaption{font-size:13px;margin:18px 0 0;color:#555}
 footer{text-align:center;font-size:12px;padding:35px 0;color:#555;letter-spacing:.04em}
 footer a{margin-right:24px}
 .copy{max-width:540px;margin:auto;white-space:pre-line;text-wrap:pretty}
-[data-page="about"] .copy{text-align:left;margin:36px auto}
+.profile{max-width:630px;margin:auto;text-align:center}
+.profile img{display:block;width:min(228px,62vw);aspect-ratio:1;object-fit:cover;object-position:50% 35%;margin:0 auto 32px}
+.profile h2{font-size:32px;letter-spacing:.04em;margin:0 0 20px}
+.profile h3{font-size:16px;margin:36px 0 10px}
+.profile ul{list-style:none;padding:0;margin:0;font-size:14px}
+.profile li{margin:5px auto;text-wrap:balance}
+.profile address{font-style:normal;margin-top:36px}
+.profile address a{display:inline-block;margin:0 8px;text-decoration:underline;text-underline-offset:4px}
+.profile address div{margin-top:8px;font-size:14px}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
 .shelf img{width:100%;height:clamp(180px,30vw,350px);object-fit:contain;object-position:center bottom;display:block;margin:0 auto 18px}
 small,time{display:block;font-size:13px;color:#666}
@@ -59,7 +67,21 @@ figure{margin-top:32px}
 <figure><blockquote><span>{{ home.line1 | escape }}</span> <span>{{ home.line2 | escape }}</span> <span>{{ home.line3 | escape }}</span></blockquote>
 <figcaption>『{{ home.book | escape }}』 중에서</figcaption></figure>
 </section>
-<section data-page="about" hidden><h2>김해솔　Kim Haesol</h2><div class="copy">{{ home.about | escape }}</div></section>
+<section data-page="about" class="profile" hidden>
+{% if home.portrait and home.portrait != '' %}<img src="{{ home.portrait | escape }}" alt="김해솔 작가">{% endif %}
+<h2>김해솔</h2>
+<div class="copy">{{ home.roles | escape }}</div>
+<h3>수상</h3>
+{% assign honors = home.honors | newline_to_br | split: '<br />' %}
+<ul>{% for award in honors %}<li>{{ award | strip | escape }}</li>{% endfor %}</ul>
+<address>
+<a href="mailto:{{ home.email | escape }}">{{ home.email | escape }}</a>
+<div>{% assign networks = home.contact | newline_to_br | split: '<br />' %}
+{% for network in networks %}{% assign url = network | strip %}{% if url contains 'https://www.instagram.com/' %}
+<a href="{{ url | escape }}" target="_blank" rel="noopener noreferrer">{% if url contains 'haepary_books' %}해파리{% else %}김해솔{% endif %} 인스타그램</a>
+{% endif %}{% endfor %}</div>
+</address>
+</section>
 <section data-page="books" hidden><h2>BOOKS</h2><div class="shelf">
 {% assign books = site.pages | where: "layout", "book" | sort: "published_on" | reverse %}
 {% for b in books %}<a href="{{ b.url | escape }}">{% if b.cover %}<img loading="lazy" src="{{ b.cover | escape }}" alt="{{ b.title | escape }} 표지">{% endif %}<strong>{{ b.title | escape }}</strong><small>{{ b.publisher | escape }}　{{ b.published_on | date: "%Y.%m" }}</small></a>{% endfor %}
