@@ -106,7 +106,7 @@ figure{margin-top:32px}
   {% assign ordered = ordered | concat: matched %}
 {% endfor %}
 {% assign books = ordered | concat: books | uniq %}
-{% for b in books %}<a href="{{ b.url | escape }}">{% if b.cover %}<img loading="lazy" src="{{ b.cover | escape }}" alt="{{ b.title | escape }} 표지">{% endif %}<strong>{{ b.title | escape }}</strong><small>{{ b.publisher | escape }}　{{ b.published_on | date: "%Y.%m" }}</small></a>{% endfor %}
+{% for b in books %}<a href="{{ b.url | escape }}?v={{ site.time | date: '%s' }}">{% if b.cover %}<img loading="lazy" src="{{ b.cover | escape }}" alt="{{ b.title | escape }} 표지">{% endif %}<strong>{{ b.title | escape }}</strong><small>{{ b.publisher | escape }}　{{ b.published_on | date: "%Y.%m" }}</small></a>{% endfor %}
 </div></section>
 {% assign areas = "works,news,notes" | split: "," %}
 {% for area in areas %}
