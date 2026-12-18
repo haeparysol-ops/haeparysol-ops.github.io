@@ -38,6 +38,18 @@ content:
       - { name: cover, label: 표지, type: image }
       - { name: print_url, label: 교보문고 종이책 주소, type: string }
       - { name: ebook_url, label: 교보문고 전자책 주소, type: string }
+      - { name: tagline, label: "부제 또는 한 줄 소개", type: text }
+      - { name: original_title, label: "원제", type: text }
+      - { name: intro, label: "책 소개 본문", type: text }
+      - { name: contents, label: "목차", type: text }
+      - { name: author_bio, label: "작가 소개 (비우면 ABOUT 사용)", type: text }
+      - { name: artist_bio, label: "그림 작가 소개", type: text }
+      - { name: translator_bio, label: "번역자 소개", type: text }
+      - { name: praise, label: "추천사", type: text }
+      - { name: specs, label: "추가 도서 정보", type: text }
+      - { name: yes24_url, label: "예스24 주소", type: string }
+      - { name: aladin_url, label: "알라딘 주소", type: string }
+      - { name: press_url, label: "보도자료 주소", type: string }
   - name: notes
     label: NOTES · 작가의 글
     type: collection
