@@ -99,6 +99,13 @@ figure{margin-top:32px}
 </section>
 <section data-page="books" hidden><h2>BOOKS</h2><div class="shelf">
 {% assign books = site.pages | where: "layout", "book" | sort: "published_on" | reverse %}
+{% assign ordered = "" | split: "," %}
+{% assign priorities = "/books/juniper.html,/books/slime.html,/books/puppy.html" | split: "," %}
+{% for keyword in priorities %}
+  {% assign matched = books | where: "url", keyword %}
+  {% assign ordered = ordered | concat: matched %}
+{% endfor %}
+{% assign books = ordered | concat: books | uniq %}
 {% for b in books %}<a href="{{ b.url | escape }}">{% if b.cover %}<img loading="lazy" src="{{ b.cover | escape }}" alt="{{ b.title | escape }} 표지">{% endif %}<strong>{{ b.title | escape }}</strong><small>{{ b.publisher | escape }}　{{ b.published_on | date: "%Y.%m" }}</small></a>{% endfor %}
 </div></section>
 {% assign areas = "works,news,notes" | split: "," %}
