@@ -11,7 +11,11 @@ content:
       - { name: line2, label: 첫 화면 문장 2, type: string }
       - { name: line3, label: 첫 화면 문장 3, type: string }
       - { name: book, label: 작품명, type: string, required: true }
-      - { name: about, label: 작가와 출판사 소개, type: text }
+      - { name: portrait, label: ABOUT 작가 사진, type: image }
+      - { name: roles, label: 활동 분야 (한 줄에 하나씩), type: text }
+      - { name: honors, label: 수상 이력 (한 줄에 하나씩), type: text }
+      - { name: email, label: 공개 이메일, type: string }
+      - { name: about, label: 기존 소개글 (비표시 보관용), type: text }
       - { name: books, label: 도서 안내 (예비 문구), type: text }
       - { name: works, label: 작품 안내, type: text }
       - { name: notes, label: 작가의 글 안내, type: text }
