@@ -38,6 +38,7 @@ footer{text-align:center;font-size:12px;padding:35px 0;color:#555;letter-spacing
 .profile{max-width:630px;margin:auto;text-align:center}
 .profile img{display:block;width:min(228px,62vw);height:auto;object-fit:contain;margin:0 auto 32px}
 .profile h2{font-size:32px;letter-spacing:.04em;margin:0 0 20px}
+.profile h2 span{display:block;margin-top:4px;font-size:14px;font-weight:400;letter-spacing:.06em;color:#555}
 .profile h3{font-size:16px;margin:36px 0 10px}
 .profile ul{list-style:none;padding:0;margin:0;font-size:14px}
 .profile li{margin:5px auto;text-wrap:balance}
@@ -83,7 +84,7 @@ figure{margin-top:32px}
 </section>
 <section data-page="about" class="profile">
 {% if home.portrait and home.portrait != '' %}<img src="{{ home.portrait | escape }}" alt="김해솔 작가">{% endif %}
-<h2>김해솔</h2>
+<h2>김해솔 <span lang="en">Kim Haesol</span></h2>
 <div class="copy">{{ home.roles | escape }}</div>
 <h3>수상</h3>
 {% assign honors = home.honors | newline_to_br | split: '<br />' %}
