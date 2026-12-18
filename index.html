@@ -43,7 +43,8 @@ footer{text-align:center;font-size:12px;padding:35px 0;color:#555;letter-spacing
 .profile ul{list-style:none;padding:0;margin:0;font-size:14px}
 .profile li{margin:5px auto;text-wrap:balance}
 .profile address{font-style:normal;margin-top:36px}
-.contact address{margin-top:0}
+.contact address{margin-top:32px}
+.contact .residency{margin:28px 0 0;font-size:13px;color:#666;letter-spacing:.04em}
 .profile address a{display:inline-block;margin:0 8px;text-decoration:underline;text-underline-offset:4px}
 .profile address div{margin-top:8px;font-size:14px}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
@@ -122,10 +123,8 @@ figure{margin-top:32px}
 {% endfor %}
 <section data-page="contact" class="profile contact" hidden>
 <h2>CONTACT</h2>
-<h3>온라인</h3>
 {{ online_contact }}
-<h3>오프라인</h3>
-<div>플랫폼P 입주 중</div>
+<p class="residency">플랫폼P 입주 중</p>
 </section>
 </main>
 <footer><a href="/">© Kim Haesol</a></footer>
