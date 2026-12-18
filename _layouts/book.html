@@ -63,6 +63,8 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 <p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}
 {% if page.press_url contains 'https://' %}<a class="press" href="{{ page.press_url | escape }}">보도자료 ↗</a>{% endif %}
 </div></div>
+{% assign part = page.praise | strip %}
+{% if part != '' %}<section><h2>추천사</h2><div><div id="praise" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 {% assign part = page.intro | strip %}
 {% if part != '' %}<section><h2>책 소개</h2><div><div id="intro" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 {% assign part = page.contents | strip %}
@@ -73,8 +75,6 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 {% if part != '' %}<section><h2>그림 작가 소개</h2><div><div id="artist_bio" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 {% assign part = page.translator_bio | strip %}
 {% if part != '' %}<section><h2>번역자 소개</h2><div><div id="translator_bio" class="copy">{{ part | escape }}</div></div></section>{% endif %}
-{% assign part = page.praise | strip %}
-{% if part != '' %}<section><h2>추천사</h2><div><div id="praise" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 <section><h2>도서 정보</h2><div><dl>
 <dt>제목</dt><dd>{{ page.title | escape }}</dd>
 <dt>글</dt><dd>김해솔</dd>
