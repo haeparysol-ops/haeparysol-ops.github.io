@@ -64,7 +64,7 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 {% if page.press_url contains 'https://' %}<a class="press" href="{{ page.press_url | escape }}">보도자료 ↗</a>{% endif %}
 </div></div>
 {% assign part = page.praise | strip %}
-{% if part != '' %}<section><h2>추천사</h2><div><div id="praise" class="copy">{{ part | escape }}</div></div></section>{% endif %}
+{% if part != '' %}<section><h2>{% if page.slug == 'juniper' %}심사평{% else %}추천사{% endif %}</h2><div><div id="praise" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 {% assign part = page.intro | strip %}
 {% if part != '' %}<section><h2>책 소개</h2><div><div id="intro" class="copy">{{ part | escape }}</div></div></section>{% endif %}
 {% assign part = page.contents | strip %}
@@ -94,7 +94,7 @@ if (/^\d+$/.test(bookAddress.searchParams.get('v') || '')) {
   bookAddress.searchParams.delete('v');
   history.replaceState(history.state, '', bookAddress.href);
 }
-for(const el of document.querySelectorAll('.copy[id]')){
+for(const el of document.querySelectorAll('.copy[id]:not(#praise)')){
  const btn=document.createElement('button');
  btn.setAttribute('aria-controls',el.id);
  el.after(btn);
