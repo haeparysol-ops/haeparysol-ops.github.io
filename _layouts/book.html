@@ -40,11 +40,18 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 {% assign menus = "about,books,works,news,notes,contact" | split: "," %}
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
 
+{% assign aladin = page.aladin_url %}
+{% if aladin == nil or aladin == '' %}
+{% case page.slug %}
+{% when 'juniper' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=365897030' %}
+{% when 'slime' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=395356733' %}
+{% when 'puppy' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=364997164' %}
+{% endcase %}
+{% endif %}
 {% capture stores %}<div class="stores">
-{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}">교보문고 종이책 ↗</a>{% endif %}
-{% if page.aladin_url contains 'https://' %}<a href="{{ page.aladin_url | escape }}">알라딘 ↗</a>{% endif %}
-{% if page.yes24_url contains 'https://' %}<a href="{{ page.yes24_url | escape }}">예스24 ↗</a>{% endif %}
-{% if page.ebook_url contains 'https://' %}<a href="{{ page.ebook_url | escape }}">교보문고 전자책 ↗</a>{% endif %}
+{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="교보문고 (새 창)">교보문고 ↗</a>{% endif %}
+{% if aladin contains 'https://' %}<a href="{{ aladin | escape }}" target="_blank" rel="noopener noreferrer" aria-label="알라딘 (새 창)">알라딘 ↗</a>{% endif %}
+{% if page.yes24_url contains 'https://' %}<a href="{{ page.yes24_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="예스24 (새 창)">예스24 ↗</a>{% endif %}
 </div>{% endcapture %}
 <main><article>
 <div class="hero">
