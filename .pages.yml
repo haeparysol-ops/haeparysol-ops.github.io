@@ -96,6 +96,8 @@ content:
       primary: title
       sort: [posted, title]
     fields:
+      - { name: source, label: 매체 및 회차, type: string }
+      - { name: external_url, label: 외부 원문 주소, type: string }
       - { name: layout, type: string, hidden: true, default: entry }
       - { name: area, type: string, hidden: true, default: news }
       - { name: title, label: 제목, type: string, required: true }

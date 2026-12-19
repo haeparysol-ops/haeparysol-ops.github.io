@@ -124,7 +124,8 @@ figure{margin-top:32px}
 <section data-page="{{ area }}" hidden><h2>{{ area | upcase }}</h2>
 {% assign entries = site.pages | where: "layout", "entry" | where: "area", area | sort: "posted" | reverse %}
 {% for post in entries %}
-<a class="post" href="{{ post.url | escape }}">{% if post.cover and post.cover != '' %}<img loading="lazy" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">{% endif %}<time>{{ post.posted | date: "%Y.%m.%d" }}</time><strong>{{ post.title | escape }}</strong>{{ post.summary | escape }}</a>
+{% assign external = post.external_url | slice: 0, 8 %}
+<a class="post" {% if area == "news" and external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>{% if post.cover and post.cover != '' %}<img loading="lazy" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">{% endif %}{% if area == "news" and post.source and post.source != "" %}<small>{{ post.source | escape }}</small>{% else %}<time>{{ post.posted | date: "%Y.%m.%d" }}</time>{% endif %}<strong>{{ post.title | escape }}{% if area == "news" and external == "https://" %} ↗<span class="sr"> 새 창</span>{% endif %}</strong>{{ post.summary | escape }}</a>
 {% else %}<div class="copy">{{ home[area] | escape }}</div>{% endfor %}
 </section>
 {% endfor %}
