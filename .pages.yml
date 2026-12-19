@@ -60,6 +60,7 @@ content:
       primary: title
       sort: [posted, title]
     fields:
+      - { name: external_url, label: 인스타그램 원문 주소, type: string }
       - { name: layout, type: string, hidden: true, default: entry }
       - { name: area, type: string, hidden: true, default: notes }
       - { name: title, label: 제목, type: string, required: true }

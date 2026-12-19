@@ -161,7 +161,7 @@ figure{margin-top:32px}
 {% else %}
 {% for post in entries %}
 {% assign external = post.external_url | slice: 0, 8 %}
-<a class="post" {% if area == "news" and external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>{% if post.cover and post.cover != '' %}<img loading="lazy" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">{% endif %}{% if area == "news" and post.source and post.source != "" %}<small>{{ post.source | escape }}</small>{% else %}<time>{{ post.posted | date: "%Y.%m.%d" }}</time>{% endif %}<strong>{{ post.title | escape }}{% if area == "news" and external == "https://" %} ↗<span class="sr"> 새 창</span>{% endif %}</strong>{{ post.summary | escape }}</a>
+<a class="post" {% if area == "notes" and external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>{% if post.cover and post.cover != '' %}<img loading="lazy" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">{% endif %}{% if area == "news" and post.source and post.source != "" %}<small>{{ post.source | escape }}</small>{% else %}<time>{{ post.posted | date: "%Y.%m.%d" }}</time>{% endif %}<strong>{{ post.title | escape }}{% if area == "notes" and external == "https://" %} ↗<span class="sr"> 새 창</span>{% endif %}</strong>{{ post.summary | escape }}</a>
 {% else %}<div class="copy">{{ home[area] | escape }}</div>{% endfor %}
 {% endif %}
 </section>
