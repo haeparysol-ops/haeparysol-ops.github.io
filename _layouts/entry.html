@@ -10,6 +10,10 @@
 body{background:white;color:#131313;font:16px/1.95 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1{font-family:inherit;font-weight:700;font-size:clamp(24px,4vw,32px);letter-spacing:-.035em}
 article{margin:7vh 0 48px}p{margin:0 0 1.45em}
+.ig-post{max-width:540px;margin:auto}
+.ig-post .instagram-media{margin:0 auto!important;width:100%!important;min-width:0!important;padding:0;border:0}
+.ig-post details{margin-top:24px;border-top:1px solid #ddd}
+.ig-post summary{cursor:pointer;font-size:14px;padding:12px 0}
 .instagram-link{display:inline-block;margin-top:20px;font-size:14px;text-underline-offset:5px}
 nav,footer{border-color:#ccc;letter-spacing:.03em}
 {% endif %}
@@ -17,8 +21,21 @@ nav,footer{border-color:#ccc;letter-spacing:.03em}
 <nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}">{{ page.area | upcase }}</a></nav>
 <article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ page.title | escape }}</h1>
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: page.title | escape }}">{% endif %}
-{{ content }}
-{% if page.area == 'notes' and page.external_url contains 'https://www.instagram.com/' %}
+{% assign ig_prefix = page.external_url | slice: 0, 26 %}
+{% if page.area == 'notes' and ig_prefix == 'https://www.instagram.com/' and page.external_url contains '/p/' %}
+{% assign post_id = page.external_url | split: '/p/' | last | split: '/' | first | split: '?' | first %}
+<div class="ig-post">
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/{{ post_id | escape }}/" data-instgrm-version="14" data-instgrm-captioned></blockquote>
+<script async src="https://www.instagram.com/embed.js"></script>
+<details open><summary>작가 감상문만 텍스트로 읽기</summary>{{ content }}</details>
+<script>
+const box=document.querySelector('.ig-post');
+const fallback=box.querySelector('details');
+const watcher=new MutationObserver(()=>{const frame=box.querySelector('iframe');if(frame && frame.getBoundingClientRect().height>650){fallback.open=false;watcher.disconnect()}});
+watcher.observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['style','height']});
+fallback.querySelector('summary').addEventListener('click',()=>watcher.disconnect());
+</script>
 <a class="instagram-link" href="{{ page.external_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램에서 원문 보기 ↗</a>
-{% endif %}
+</div>
+{% else %}{{ content }}{% endif %}
 </article><footer><a href="/#{{ page.area }}">← {{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>
