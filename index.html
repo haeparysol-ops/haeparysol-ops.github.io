@@ -98,7 +98,6 @@ figure{margin-top:32px}
 .notes-board a{display:block;padding:17px 0}
 .notes-board a:hover{text-underline-offset:3px}
 .notes-board tbody tr:hover{background:#fafafa}
-.notes-board .out{font-size:.85em;color:#666}
 @media(max-width:560px){
 .notes-board{font-size:14px}
 .notes-board th:first-child{width:34px}
@@ -181,9 +180,8 @@ figure{margin-top:32px}
 <thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">게시일</th></tr></thead>
 <tbody>
 {% for post in entries %}
-{% assign link_start = post.external_url | slice: 0, 8 %}
 <tr><td>{{ forloop.rindex }}</td><td>
-<a {% if link_start == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>{{ post.title | escape }}{% if link_start == "https://" %}&nbsp;<span class="out" aria-hidden="true">↗</span><span class="sr"> 새 창</span>{% endif %}</a>
+<a href="{{ post.url | escape }}">{{ post.title | escape }}</a>
 </td><td><time datetime="{{ post.posted | date: '%Y-%m-%d' }}">{{ post.posted | date: "%Y.%m.%d" }}</time></td></tr>
 {% else %}<tr><td colspan="3">{{ home.notes | escape }}</td></tr>{% endfor %}
 </tbody></table>

@@ -6,8 +6,19 @@
 <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
 <meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}">
 {% if page.cover and page.cover != '' %}<meta property="og:image" content="{{ page.cover | absolute_url | escape }}">{% endif %}
-<style>body{background:#fafaf9;color:#171717;max-width:660px;margin:auto;padding:4vh 7vw;font:18px/1.95 Batang,serif;word-break:keep-all;overflow-wrap:anywhere}nav,footer{display:flex;justify-content:space-between;border-bottom:1px solid;padding:20px 0;font:13px Arial;letter-spacing:.1em}a{color:inherit}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}h1{font:normal clamp(27px,5vw,42px)/1.45 Batang,serif;margin:15px 0 40px}article{margin:9vh 0}time{font:13px Arial;color:#555}img{display:block;max-width:100%;height:auto;margin:30px auto}blockquote{margin:2em 0;padding-left:1em;border-left:2px solid}pre,table{overflow:auto;display:block}footer{border-top:1px solid;border-bottom:none}</style></head><body>
+<style>body{background:#fafaf9;color:#171717;max-width:660px;margin:auto;padding:4vh 7vw;font:18px/1.95 Batang,serif;word-break:keep-all;overflow-wrap:anywhere}nav,footer{display:flex;justify-content:space-between;border-bottom:1px solid;padding:20px 0;font:13px Arial;letter-spacing:.1em}a{color:inherit}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}h1{font:normal clamp(27px,5vw,42px)/1.45 Batang,serif;margin:15px 0 40px}article{margin:9vh 0}time{font:13px Arial;color:#555}img{display:block;max-width:100%;height:auto;margin:30px auto}blockquote{margin:2em 0;padding-left:1em;border-left:2px solid}pre,table{overflow:auto;display:block}footer{border-top:1px solid;border-bottom:none}{% if page.area == 'notes' %}
+body{background:white;color:#131313;font:16px/1.95 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1{font-family:inherit;font-weight:700;font-size:clamp(24px,4vw,32px);letter-spacing:-.035em}
+article{margin:7vh 0 48px}p{margin:0 0 1.45em}
+.instagram-link{display:inline-block;margin-top:20px;font-size:14px;text-underline-offset:5px}
+nav,footer{border-color:#ccc;letter-spacing:.03em}
+{% endif %}
+</style></head><body>
 <nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}">{{ page.area | upcase }}</a></nav>
 <article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ page.title | escape }}</h1>
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: page.title | escape }}">{% endif %}
-{{ content }}</article><footer><a href="/#{{ page.area }}">← {{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>
+{{ content }}
+{% if page.area == 'notes' and page.external_url contains 'https://www.instagram.com/' %}
+<a class="instagram-link" href="{{ page.external_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램에서 원문 보기 ↗</a>
+{% endif %}
+</article><footer><a href="/#{{ page.area }}">← {{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>
