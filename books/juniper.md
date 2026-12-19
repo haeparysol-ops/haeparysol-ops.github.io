@@ -31,4 +31,14 @@ praise: |-
   
   비틀린 애정과 집착, 두려움을 탁월한 심리 묘사로 풀어낼 뿐만이 아니라 오컬트까지 더해져 더욱 서늘하고 긴장감 있는 서스펜스가 완성된다.
   — 콘텐츠 제작사 쇼박스
+reviews:
+  - title: "[노간주나무]"
+    url: "https://blog.aladin.co.kr/715784126/16562591"
+    source: "알라딘 서재"
+  - title: "흥미로운 여운이다."
+    url: "https://blog.aladin.co.kr/709049114/16561481"
+    source: "알라딘 서재 · 서평단"
+  - title: "노간주 나무"
+    url: "https://blog.aladin.co.kr/713342123/16548939"
+    source: "알라딘 서재 · 도서 제공"
 ---

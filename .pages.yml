@@ -50,6 +50,14 @@ content:
       - { name: yes24_url, label: "예스24 주소", type: string }
       - { name: aladin_url, label: "알라딘 주소", type: string }
       - { name: press_url, label: "보도자료 주소", type: string }
+      - name: reviews
+        label: 독자 리뷰
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 리뷰 제목, type: string, required: true }
+          - { name: url, label: 원문 주소, type: string, required: true }
+          - { name: source, label: 출처 및 도서 제공 여부, type: string }
   - name: notes
     label: NOTES · 작가의 글
     type: collection
