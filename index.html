@@ -78,6 +78,8 @@ figure{margin-top:32px}
 .profile .social a:hover{text-decoration:underline}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+.press-title{text-align:left;font-size:18px;font-weight:600;margin:0 0 20px}
+.press-grid + .press-title{margin-top:64px}
 .press-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:60px 24px;text-align:left}
 .press-grid a{font-size:14px;line-height:1.65}
 .press-grid a:hover{text-decoration:none}
@@ -144,8 +146,18 @@ figure{margin-top:32px}
 <section data-page="{{ area }}" hidden><h2>{{ area | upcase }}</h2>
 {% assign entries = site.pages | where: "layout", "entry" | where: "area", area | sort: "posted" | reverse %}
 {% if area == "news" %}
-<div class="press-grid">
+{% assign kinds = "팟캐스트,인터뷰,기고문,기타" | split: "," %}
+{% for kind in kinds %}
+{% assign shown = false %}
 {% for post in entries %}
+{% assign category_name = post.news_type | default: "기타" %}
+{% unless kinds contains category_name %}{% assign category_name = "기타" %}{% endunless %}
+{% if category_name != kind %}{% continue %}{% endif %}
+{% unless shown %}
+<h3 class="press-title">{{ kind }}</h3>
+<div class="press-grid">
+{% assign shown = true %}
+{% endunless %}
 {% assign external = post.external_url | slice: 0, 8 %}
 <a {% if external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>
 {% if post.cover and post.cover != '' %}<span class="tile"><img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}"></span>
@@ -160,8 +172,10 @@ figure{margin-top:32px}
 {% else %}<span class="tile quote" aria-hidden="true">{{ post.source | default: 'NEWS' | escape }}</span>{% endif %}
 <span class="caption">{% if post.source and post.source != '' %}《{{ post.source | escape }}》, {% endif %}{{ post.title | escape }}</span>{% if external == "https://" %}<span class="sr"> 새 창</span>{% endif %}
 </a>
-{% else %}<div class="copy">{{ home.news | escape }}</div>{% endfor %}
-</div>
+{% endfor %}
+{% if shown %}</div>{% endif %}
+{% endfor %}
+{% if entries.size == 0 %}<div class="copy">{{ home.news | escape }}</div>{% endif %}
 {% else %}
 {% for post in entries %}
 {% assign external = post.external_url | slice: 0, 8 %}
