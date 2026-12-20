@@ -36,10 +36,14 @@ main{width:87%}.hero,section{display:block}.hero{margin:40px auto 64px}
 img{width:65%;max-width:260px;margin:0 auto 35px}
 h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{display:inline;margin-right:10px}
 }
-.reader-reviews{list-style:none;margin:0;padding:0;min-width:0}
-.reader-reviews li+li{border-top:1px solid #eee;margin-top:15px;padding-top:15px}
-.reader-reviews a{display:inline-block;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.reader-reviews small{display:block;margin-top:4px}
+.reader-reviews{min-width:0;border-top:1px solid #333}
+.reader-reviews .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 6px;border-bottom:1px solid #ddd;line-height:1.6;white-space:nowrap}
+.reader-reviews .head{font-size:13px;border-color:#aaa;padding-block:10px}
+.reader-reviews .subject{overflow:hidden;text-overflow:ellipsis}
+.reader-reviews .source{font-size:13px;color:#555;text-decoration:underline;text-underline-offset:4px}
+.reader-reviews a.row:hover{background:#fafafa;text-decoration:none}
+.reader-reviews a.row:hover .subject{text-decoration:underline}
+@media(max-width:660px){.reader-reviews .row{gap:8px;padding-inline:0;font-size:13px}.reader-reviews .source,.reader-reviews .head{font-size:12px}}
 </style></head><body>
 {% assign menus = "about,books,works,news,notes,contact" | split: "," %}
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
@@ -90,14 +94,14 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 <section><h2>구매 안내</h2>{{ stores }}</section>
 {% if page.press_url contains 'https://' %}<section><h2>보도자료</h2><a href="{{ page.press_url | escape }}">보도자료 보기 ↗</a></section>{% endif %}
 {% if page.reviews.size > 0 %}
-<section id="reviews"><h2>리뷰</h2><ul class="reader-reviews">
+<section id="reviews"><h2>리뷰</h2><div class="reader-reviews"><div class="row head"><span>제목</span><span>출처</span></div>
 {% for review in page.reviews %}
 {% assign prefix = review.url | slice: 0, 8 %}
 {% if prefix == "https://" and review.title != '' %}
-<li><a href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer">{{ review.title | escape }}&nbsp;↗</a>{% if review.source %}<small>{{ review.source | escape }}</small>{% endif %}</li>
+<a class="row" href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer"><span class="subject" title="{{ review.title | escape }}">{{ review.title | escape }}</span><span class="source">{{ review.source | default: '원문' | escape }} ↗</span></a>
 {% endif %}
 {% endfor %}
-</ul></section>
+</div></section>
 {% endif %}
 </article></main>
 <footer><a href="/#books">← BOOKS 목록</a></footer>
