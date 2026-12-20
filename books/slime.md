@@ -21,13 +21,10 @@ praise: |-
   “이 ‘굿’문을 읽는 누구나 신바람이 불 것이다. 본풀이 후에는 노래가 이어질 것이다. 그 노래는 어떤 식으로든 흐르고 이어진다.”
   — 정홍칼리 (무당·작가) 추천사 중에서
 reviews:
-  - title: "<슬라임도살자 본풀이> 김해솔, 해파리"
-    url: "https://blog.aladin.co.kr/756229161/17371354"
-    source: "알라딘 서재 · 직접 구매"
-  - title: "슬라임 도살자의 필요"
-    url: "https://blog.aladin.co.kr/722117174/17693745"
-    source: "알라딘 서재 · 도서 제공"
-  - title: "[서평] 슬라임도살자 본풀이"
-    url: "https://blog.aladin.co.kr/779544255/17692124"
-    source: "알라딘 서재 · 도서 제공"
+  - title: "[책] 교제폭력이라는 사회 문제를 오컬트라는 장르로 블랙코미디를 가미하여 풀어냈다?! 김해솔 작가의 '슬라임 도살자 본풀이' 해파리 출판사"
+    url: "https://blog.naver.com/daldal_br/224478706379"
+    source: "네이버 블로그"
+  - title: "#455 슬라임 도살자 본풀이 BY 김해솔 / 3개월 전 나온 따끈한 신작의 통쾌한 이야기"
+    url: "https://blog.naver.com/decidetobeyourself52/224452651896"
+    source: "네이버 블로그"
 ---

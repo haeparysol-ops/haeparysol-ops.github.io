@@ -32,13 +32,13 @@ praise: |-
   비틀린 애정과 집착, 두려움을 탁월한 심리 묘사로 풀어낼 뿐만이 아니라 오컬트까지 더해져 더욱 서늘하고 긴장감 있는 서스펜스가 완성된다.
   — 콘텐츠 제작사 쇼박스
 reviews:
-  - title: "[노간주나무]"
-    url: "https://blog.aladin.co.kr/715784126/16562591"
-    source: "알라딘 서재"
-  - title: "흥미로운 여운이다."
-    url: "https://blog.aladin.co.kr/709049114/16561481"
-    source: "알라딘 서재 · 서평단"
-  - title: "노간주 나무"
-    url: "https://blog.aladin.co.kr/713342123/16548939"
-    source: "알라딘 서재 · 도서 제공"
+  - title: "김해솔 [노간주나무] 리뷰"
+    url: "https://blog.naver.com/coolsader07/224396838940"
+    source: "네이버 블로그"
+  - title: "첫 페이지부터 흥미로웠던 김해솔의 노간주나무"
+    url: "https://blog.naver.com/kimmk0144/224205786868"
+    source: "네이버 블로그"
+  - title: "[짧은 독후감] 노간주 나무 솔직 후기"
+    url: "https://blog.naver.com/from_dear_/224205158394"
+    source: "네이버 블로그"
 ---
