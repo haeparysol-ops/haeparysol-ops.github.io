@@ -117,6 +117,12 @@ figure{margin-top:32px}
 .activity-group small{display:block;font-size:13px;color:#555;margin-top:2px}
 @media(max-width:720px){.activity-group{grid-template-columns:1fr;padding:21px 0 25px}.activity-group li{gap:9px;font-size:14px}.activity-date{flex-basis:73px;font-size:12px}}
 .activity-group .company-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.activity-group.fairs small{display:inline;margin:0}
+.fairs small::before{content:" — "}
+.fairs .activity-date{flex-basis:68px}
+.activity-group.fairs li.dated+li{margin-top:10px}
+@media(max-width:850px){.activity-group.fairs{grid-template-columns:1fr}}
+@media(max-width:560px){.fairs .activity-date{flex-basis:57px}.activity-group.fairs small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -200,7 +206,7 @@ figure{margin-top:32px}
 {% else %}
 <div class="activity-list">
 {% for group in site.data.activities.groups %}
-<div class="activity-group">
+<div class="activity-group{% if group.heading == '북페어 참가' %} fairs{% endif %}">
 <h3>{{ group.heading | escape }}</h3>
 <ul>
 {% for item in group.items %}
