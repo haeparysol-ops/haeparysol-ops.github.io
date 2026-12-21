@@ -56,6 +56,16 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 body a,body a .ig-label{text-decoration:none}
 body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
 body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
+@media(min-width:661px){
+.hero:has(#reviews)>img{align-self:end}
+.hero:has(#reviews)>div{display:flex;flex-direction:column}
+#reviews{flex:1;display:flex;flex-direction:column}
+.reader-reviews{flex:1;display:flex;flex-direction:column}
+.reader-reviews li{flex:1;display:flex;flex-direction:column;justify-content:center}
+.reader-reviews li:last-child{flex:0;margin-top:auto}
+.reader-reviews li:last-child .row{padding-bottom:0}
+.hero:has(#reviews) .press{order:-1;margin:0}
+}
 </style></head><body>
 {% assign menus = "about,books,works,news,notes,contact" | split: "," %}
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
@@ -77,11 +87,11 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <main><article>
 <div class="hero">
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.title | escape }} 표지">{% endif %}
-<div><time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }} 출간</time>
+<div><div class="book-meta"><time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }} 출간</time>
 <h1>{{ page.title | escape }}</h1>
 <div>{{ page.tagline | escape }}</div><small>{{ page.original_title | escape }}</small>
 <p><a href="/#about">김해솔</a> 지음{% if page.illustrator and page.illustrator != '' %}<br>{{ page.illustrator | escape }} 그림{% endif %}</p>
-<p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}
+<p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}</div>
 {% if page.reviews.size > 0 %}
 <div id="reviews" role="region" aria-label="독자 리뷰"><h2>리뷰</h2><ol class="reader-reviews">
 {% for review in page.reviews %}
