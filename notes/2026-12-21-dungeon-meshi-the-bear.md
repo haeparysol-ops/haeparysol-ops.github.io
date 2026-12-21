@@ -2,7 +2,7 @@
 layout: entry
 area: notes
 title: "[영화 리뷰] <던전밥><더베어> 계엄시대이 먹고사니즘"
-posted: 2026-12-21
+posted: "2026-12-21"
 external_url: "https://www.instagram.com/share/Gqt_73GG9"
 ---
 

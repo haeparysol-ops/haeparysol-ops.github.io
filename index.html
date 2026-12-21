@@ -229,7 +229,7 @@ figure{margin-top:32px}
 <li><a href="{{ post.url | escape }}">
 <em>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</em>
 <div><strong>{{ post.title | escape }}</strong>
-<p>{{ post.summary | default: post.content | strip_html | truncate: 110 | escape_once }}</p>
+<p>{{ post.summary | default: "" | strip_html | truncate: 110 | escape_once }}</p>
 <time datetime="{{ post.posted | date: '%Y-%m-%d' }}">{{ post.posted | date: "%Y.%m.%d" }}</time></div>
 {% if photo or post.cover %}<img src="{{ post.cover | default: thumb | escape }}" alt="">{% endif %}
 </a></li>
