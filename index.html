@@ -185,7 +185,7 @@ figure{margin-top:32px}
 {% assign shown = true %}
 {% endunless %}
 {% assign external = post.external_url | slice: 0, 8 %}
-<a {% if external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>
+<a {% if external == "https://" %}href="{{ post.external_url | escape }}{% if post.external_url == 'https://thebook.stibee.com/p/15/' %}#:~:text=%EB%8C%80%EC%83%81%EC%9E%91%EC%9C%BC%EB%A1%9C%EB%8A%94%20%EA%B9%80%ED%95%B4%EC%86%94%20%EC%9E%91%EA%B0%80%EB%8B%98%EC%9D%98{% endif %}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>
 {% if post.cover and post.cover != '' %}<span class="tile"><img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}"></span>
 {% elsif post.thumbnail_url contains 'https://' %}<span class="tile"><img src="{{ post.thumbnail_url | escape }}" referrerpolicy="no-referrer" alt="{{ post.alt | escape }}" onerror="this.onerror=null;this.src+='?io=true&amp;size=thumbnail-stack_v1_0'"></span>
 {% else %}<span class="tile quote" aria-hidden="true">{{ post.source | default: 'NEWS' | escape }}</span>{% endif %}
