@@ -58,6 +58,8 @@ content:
           - { name: title, label: 리뷰 제목, type: string, required: true }
           - { name: url, label: 원문 주소, type: string, required: true }
           - { name: source, label: 출처 및 도서 제공 여부, type: string }
+          - { name: summary, label: 리뷰 미리보기, type: text }
+          - { name: image, label: 리뷰 사진, type: image }
   - name: notes
     label: NOTES · 작가의 글
     type: collection
