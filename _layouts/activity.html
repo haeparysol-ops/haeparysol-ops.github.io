@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} — WORKS — 김해솔</title>
+<title>{{ page.title | escape }} — {% if page.area == "news" %}NEWS{% else %}WORKS{% endif %} — 김해솔</title>
 <link rel="icon" href="/images/favicon.svg">
-<meta property="og:image" content="https://kimhaesol.com{{ page.cover | escape }}">
+{% if page.cover %}<meta property="og:image" content="https://kimhaesol.com{{ page.cover | escape }}">{% endif %}
 <meta name="description" content="{{ page.caption | strip_newlines | truncate: 140 | escape }}">
 <style>
 *{box-sizing:border-box}
@@ -27,12 +27,12 @@ footer{margin-top:46px;padding:20px 0;border-top:1px solid #bbb}
 </style>
 </head>
 <body><main>
-<nav><a href="/#works">← WORKS</a><a href="/">김해솔</a></nav>
+<nav><a href="/#{{ page.area | default: "works" }}">← {% if page.area == "news" %}NEWS{% else %}WORKS{% endif %}</a><a href="/">김해솔</a></nav>
 <header><small>{{ page.category | escape }} · {{ page.period | escape }}</small>
 <h1>{{ page.title | escape }}</h1>
 {% if page.detail %}{{ page.detail | escape }}{% endif %}</header>
-<figure><img src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}">
+<figure>{% if page.cover %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}">{% endif %}
 <figcaption>{{ page.credit | escape }} · {{ page.posted | escape }} 게시</figcaption></figure>
 <article>{{ page.caption | escape }}</article>
-<footer><a href="/#works">← WORKS 목록</a><a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램 원문 보기 ↗</a></footer>
+<footer><a href="/#{{ page.area | default: "works" }}">← {% if page.area == "news" %}NEWS{% else %}WORKS{% endif %} 목록</a><a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램 원문 보기 ↗</a></footer>
 </main></body></html>

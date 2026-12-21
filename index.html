@@ -170,6 +170,8 @@ figure{margin-top:32px}
 <section data-page="{{ area }}" hidden><h2>{{ area | upcase }}</h2>
 {% assign entries = site.pages | where: "layout", "entry" | where: "area", area | sort: "posted" | reverse %}
 {% if area == "news" %}
+{% assign features = site.pages | where: "layout", "activity" | where: "area", "news" %}
+{% assign entries = features | concat: entries %}
 {% assign kinds = "인터뷰,팟캐스트,기고문,기타" | split: "," %}
 {% for kind in kinds %}
 {% assign shown = false %}
@@ -178,7 +180,7 @@ figure{margin-top:32px}
 {% unless kinds contains category_name %}{% assign category_name = "기타" %}{% endunless %}
 {% if category_name != kind %}{% continue %}{% endif %}
 {% unless shown %}
-<h3 class="press-title">{{ kind }}</h3>
+<h3 class="press-title">{% if kind == "인터뷰" %}기사/인터뷰{% else %}{{ kind }}{% endif %}</h3>
 <div class="press-grid">
 {% assign shown = true %}
 {% endunless %}
