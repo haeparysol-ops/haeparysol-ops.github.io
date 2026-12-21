@@ -94,7 +94,7 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <div><div class="book-meta"><time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">{{ page.published_on | date: '%Y.%m.%d' }} 출간</time>
 <h1>{{ page.title | escape }}</h1>
 <div>{{ page.tagline | escape }}</div><small>{{ page.original_title | escape }}</small>
-<p><a href="/#about">김해솔</a> 지음{% if page.illustrator and page.illustrator != '' %}<br>{{ page.illustrator | escape }} 그림{% endif %}</p>
+<p><a href="/#about">김해솔</a> 지음{% if page.illustrator and page.illustrator != '' %}{% if page.slug == 'puppy' %} · {% else %}<br>{% endif %}{{ page.illustrator | escape }} 그림{% endif %}</p>
 <p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}</div>
 {% if page.reviews.size > 0 %}
 <div id="reviews" role="region" aria-label="독자 리뷰"><h2>리뷰</h2><ol class="reader-reviews">
