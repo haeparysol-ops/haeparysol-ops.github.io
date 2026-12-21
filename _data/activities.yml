@@ -1,106 +1,106 @@
 groups:
-  - heading: "드라마 각본 작업"
+  - heading: 드라마 각본 작업
     items:
-      - title: "STUDIO&NEW"
-        url: "https://its-new.co.kr/studio/about.html"
-      - title: "Studio S"
-        url: "https://s-studio.co.kr/"
-      - title: "MERRYCHRISTMAS"
-  - heading: "영화제 참가"
+      - title: STUDIO&NEW
+        url: https://its-new.co.kr/studio/about.html
+      - title: Studio S
+        url: https://s-studio.co.kr/
+      - title: MERRYCHRISTMAS
+  - heading: 영화제 참가
     items:
-      - title: "제25회 서울국제여성영화제(SIWFF) 제14회 피치&캐치"
-        url: "https://siwff.or.kr/kor/addon/00000001/program_view.asp?QueryType=B&QueryStep=2&project=pcch1"
-        detail: "〈노간주나무〉 참여"
-  - heading: "영화 시나리오 작업"
+      - title: 제25회 서울국제여성영화제(SIWFF) 제14회 피치&캐치
+        url: https://siwff.or.kr/kor/addon/00000001/program_view.asp?QueryType=B&QueryStep=2&project=pcch1
+        detail: 〈노간주나무〉 참여
+  - heading: 영화 시나리오 작업
     items:
-      - title: "Gojip Studio"
-      - title: "OPUS Pictures"
-      - title: "MYUNG FILMS LAB"
-  - heading: "북페어 참가"
+      - title: Gojip Studio
+      - title: OPUS Pictures
+      - title: MYUNG FILMS LAB
+  - heading: 북페어 참가
     items:
-      - title: "서울국제도서전"
-        period: "2027 예정"
-        detail: "플랫폼P 공동부스 · 해파리"
-      - title: "소설만 모이는 특별한 북페어 〈특설전〉"
-        url: "/activities/DgXCrBND3f_.html"
-        period: "2026"
-        detail: "해파리"
-      - title: "광명아트북페어"
-        url: "/activities/DfOe8RuDxcO.html"
-        period: "2026"
-        detail: "해파리"
-      - title: "제22회 서울와우북페스티벌"
-        url: "/activities/DelBw8_j8Cy.html"
-        period: "2026"
-        detail: "모두의플랫폼P 연합부스 · 해파리 × 혼혼"
-      - title: "언바운드 : 제3회 마포책소동"
-        url: "/activities/DaXoX6uD5aR.html"
-        period: "2026"
-        detail: "기획 및 부스 참가 · 해파리"
-      - title: "서울국제도서전"
-        url: "/activities/DaITgEUj70y.html"
-        period: "2026"
-        detail: "플랫폼P 공동부스 · 해파리"
-      - title: "RTO365 북페어 〈순환하는 세계〉"
-        url: "/activities/DO7VycRD4IO.html"
-        period: "2025"
-        detail: "해파리"
-      - title: "제3회 앨라이 도서전"
-        url: "/activities/DOF01yrD7Qp.html"
-        period: "2025"
-        detail: "『고양이가 되고 싶은 강아지』"
-      - title: "제2회 마포책소동"
-        url: "/activities/DMR44vByhxO.html"
-        period: "2025"
-        detail: "해파리"
-      - title: "서울국제도서전"
-        url: "/activities/DLNBapPxIlY.html"
-        period: "2025"
-        detail: "플랫폼P 공동부스 · 해파리"
-  - heading: "글쓰기·북토크 강연"
+      - period: 2027 예정
+        title: 서울국제도서전
+        detail: 플랫폼P 공동부스 · 해파리
+      - period: "2026"
+        title: 소설만 모이는 특별한 북페어 〈특설전〉
+        url: /activities/DgXCrBND3f_.html
+        detail: 해파리
+      - period: "2026"
+        title: 광명아트북페어
+        url: /activities/DfOe8RuDxcO.html
+        detail: 해파리
+      - period: "2026"
+        title: 제22회 서울와우북페스티벌
+        url: /activities/DelBw8_j8Cy.html
+        detail: 모두의플랫폼P 연합부스
+      - period: "2026"
+        title: "언바운드 : 제3회 마포책소동"
+        url: /activities/DaXoX6uD5aR.html
+        detail: 북페어 기획 및 부스 참가 · 해파리
+      - period: "2026"
+        title: 서울국제도서전
+        url: /activities/DaITgEUj70y.html
+        detail: 플랫폼P 공동부스 · 해파리
+      - period: "2025"
+        title: RTO365 북페어 〈순환하는 세계〉
+        url: /activities/DO7VycRD4IO.html
+        detail: 해파리
+      - period: "2025"
+        title: 제3회 앨라이 도서전
+        url: /activities/DOF01yrD7Qp.html
+        detail: 『고양이가 되고 싶은 강아지』
+      - period: "2025"
+        title: 제2회 마포책소동
+        url: /activities/DMR44vByhxO.html
+        detail: 해파리
+      - period: "2025"
+        title: 서울국제도서전
+        url: /activities/DLNBapPxIlY.html
+        detail: 플랫폼P 공동부스 · 해파리
+  - heading: 글쓰기·북토크 강연
     items:
-      - title: "타로카드를 활용한 장르소설 쓰기 워크숍"
-        url: "/activities/Df5qZMQk-Qv.html"
-        period: "2026.12.05"
-        detail: "책방 알로록"
-      - title: "타로카드를 활용한 장르소설 쓰기 워크숍"
-        url: "/activities/Df191CyoxqZ.html"
-        period: "2026.11.16"
-        detail: "플랫폼P"
-      - title: "각양각책 북페어 〈타로로 나만의 캐릭터 발견하기, 치유의 글쓰기〉 워크숍"
-        url: "/activities/DWQ1eqaEaQp.html"
-        period: "2026.04.05"
-        detail: "청년문화공간 JU"
-      - title: "출판인을 위한 마음스트레칭"
-        url: "/activities/DU-vhvyEj18.html"
-        period: "2026.02.27"
-        detail: "플랫폼P"
-      - title: "장편소설쓰기 멘토링"
-        url: "/activities/DUku08nkns4.html"
-        period: "2026.02"
-        detail: "플랫폼P"
-      - title: "김해솔 작가와 함께하는 〈나만의 이야기 쓰는 방법〉"
-        url: "/activities/DPV3BRokkp4.html"
-        period: "2025.09.26"
-        detail: "부산도서관"
-      - title: "RTO365 북페어 〈순환하는 세계〉 『노간주나무』 낭독 & 토크"
-        url: "/activities/DOlCzdJj86G.html"
-        period: "2025.09.21"
-        detail: "문화역서울284 RTO"
-  - heading: "후원·기부"
+      - period: 2026.12.05
+        title: 타로카드를 활용한 장르소설 쓰기 워크숍(2)
+        url: /activities/Df5qZMQk-Qv.html
+        detail: 책방 알로록
+      - period: 2026.11.16
+        title: 타로카드를 활용한 장르소설 쓰기 워크숍(1)
+        url: /activities/Df191CyoxqZ.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: 2026.04.05
+        title: 각양각책 북페어 〈타로로 나만의 캐릭터 발견하기, 치유의 글쓰기〉 워크숍
+        url: /activities/DWQ1eqaEaQp.html
+        detail: 청년문화공간 JU
+      - period: 2026.02.27
+        title: 출판인을 위한 마음스트레칭
+        url: /activities/DU-vhvyEj18.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: "2026.02"
+        title: 장편소설쓰기 멘토링
+        url: /activities/DUku08nkns4.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: 2025.09.26
+        title: 김해솔 작가와 함께하는 〈나만의 이야기 쓰는 방법〉
+        url: /activities/DPV3BRokkp4.html
+        detail: 부산도서관
+      - period: 2025.09.21
+        title: RTO365 북페어 〈순환하는 세계〉 『노간주나무』 낭독 & 토크
+        url: /activities/DOlCzdJj86G.html
+        detail: 문화역서울284 RTO
+  - heading: 후원·기부
     items:
-      - title: "한국여성의전화"
-        url: "https://hotline.or.kr/donation_story/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=173677035&t=board"
-        detail: "정기후원 · 『슬라임도살자 본풀이』 2쇄 발행 기념"
-      - title: "성적권리와 재생산정의를 위한 센터 셰어"
-        url: "/activities/DCgp67HPr8O.html"
-        detail: "정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념"
-      - title: "한국여성민우회"
-        url: "/activities/DdG6CHPj6_X.html"
-        detail: "정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념"
-      - title: "망원정x"
-        url: "/activities/DSXd-cGEr-y.html"
-        detail: "정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념"
-      - title: "앨라이 도서전"
-        url: "/activities/Dcx7mSpD9vC.html"
-        detail: "2025, 2026"
+      - title: 한국여성의전화
+        url: https://hotline.or.kr/donation_story/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=173677035&t=board
+        detail: 정기후원 · 『슬라임도살자 본풀이』 2쇄 발행 기념
+      - title: 성적권리와 재생산정의를 위한 센터 셰어
+        url: /activities/DCgp67HPr8O.html
+        detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
+      - title: 한국여성민우회
+        url: /activities/DdG6CHPj6_X.html
+        detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
+      - title: 망원정x
+        url: /activities/DSXd-cGEr-y.html
+        detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
+      - title: 앨라이 도서전
+        url: /activities/Dcx7mSpD9vC.html
+        detail: 2025, 2026
