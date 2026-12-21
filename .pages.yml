@@ -34,6 +34,7 @@ content:
       - { name: published_on, label: 종이책 발행일, type: date, required: true }
       - { name: illustrator, label: 그림, type: string }
       - { name: isbn, label: 종이책 ISBN, type: string }
+      - { name: trim_size, label: "판형 (가로 × 세로, mm)", type: string }
       - { name: summary, label: 소개, type: text }
       - { name: cover, label: 표지, type: image }
       - { name: print_url, label: 교보문고 종이책 주소, type: string }

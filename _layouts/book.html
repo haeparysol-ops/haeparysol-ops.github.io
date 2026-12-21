@@ -128,6 +128,7 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 {% if page.illustrator and page.illustrator != '' %}<dt>그림</dt><dd>{{ page.illustrator | escape }}</dd>{% endif %}
 <dt>출판사</dt><dd>{{ page.publisher | escape }}</dd>
 <dt>출간일</dt><dd>{{ page.published_on | date: '%Y.%m.%d' }}</dd>
+{% if page.trim_size and page.trim_size != '' %}<dt>판형</dt><dd>{{ page.trim_size | escape }}</dd>{% endif %}
 {% if page.isbn %}<dt>ISBN</dt><dd>{{ page.isbn | escape }}</dd>{% endif %}
 </dl><div class="copy">{{ page.specs | escape }}</div></div></section>
 
