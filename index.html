@@ -163,6 +163,8 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 .note-shell .notebook{width:100%;min-width:0}
 .note-empty{color:#666;font-size:14px;text-align:center;padding:26px 0}
 @media(max-width:900px){.note-shell{display:block;max-width:760px;margin:auto}.note-menu{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;font-size:13px}.note-menu h3{display:none}.note-menu a{justify-content:center;gap:5px;border-bottom:1px solid #ddd}.note-menu a[aria-current]{border-color:#111}.note-menu small{margin-left:1px}.note-menu svg{width:17px;height:17px}}
+[data-series="notes-swim"] .njacket{background-image:url('/images/notes/swim.jpg');transform:rotate(2deg)}
+.press-grid a[href*="/episodes/25296551"] .tile img{object-position:4% center}
 </style>
 </head>
 <body>
@@ -252,7 +254,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% endif %}
 <div class="notebook" data-series="{{ group }}" {% if group == "notes-swim" %}hidden{% endif %}>
 <div class="ncover">
-<div class="njacket" role="img" aria-label="어두운 물속에 촉수를 펼친 해파리"></div>
+<div class="njacket" role="img" aria-label="{% if group == 'notes-swim' %}은은한 무지갯빛 촉수를 위로 펼친 해파리{% else %}어두운 물속에 촉수를 펼친 해파리{% endif %}"></div>
 <div class="nintro"><h3>{% if group == "notes" %}해파리의 촉수 : 읽고 본 것들{% else %}해파리의 유영{% endif %}</h3>김해솔 · 총 {{ group_posts | size }}편{% if group == "notes" %}<p>나를 통과한 이야기들</p>{% endif %}</div>
 </div>
 <ol class="nlist">
@@ -300,7 +302,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 <address>
 <div class="item"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:{{ home.email | escape }}">{{ home.email | escape }}</a></div>
 {{ instagram_links }}
-<a class="item residency" href="https://platform-p.org/" target="_blank" rel="noopener noreferrer" aria-label="플랫폼P 입주 중 · 플랫폼P 홈페이지 (새 창)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>플랫폼P 입주 중</a>
+<a class="item residency" href="https://platform-p.org/" target="_blank" rel="noopener noreferrer" aria-label="마포출판문화진흥센터(플랫폼P) 홈페이지 (새 창)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>마포출판문화진흥센터(플랫폼P)</a>
 </address>
 </section>
 </main>
