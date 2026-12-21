@@ -65,6 +65,9 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 .reader-reviews li+li{border-top:0}
 .reader-reviews li+li:before{content:"";position:absolute;top:calc(50% - 10px);left:0;right:0;border-top:1px solid #eee;pointer-events:none}
 .reader-reviews li .row{padding:6px 0 0}
+.hero:has(.reader-reviews li+li) .book-meta{padding-bottom:9px}
+#reviews:has(li+li){flex:0 0 auto;margin-top:auto}
+.reader-reviews:has(li+li){grid-auto-rows:minmax(47.25px,auto)}
 .hero:has(#reviews) .press{order:-1;margin:0}
 }
 </style></head><body>
