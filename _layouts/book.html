@@ -105,7 +105,9 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <li><a class="row" href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer">
 <em>{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</em>
 <span class="details"><strong class="subject" title="{{ review.title | escape }}">{{ review.title | escape }}</strong>
-<span class="source" title="{{ review.source | default: '원문' | escape }}{% if blog[2] == 'blog.naver.com' or blog[2] == 'm.blog.naver.com' %} · {{ blog[3] | escape }}{% endif %}">{{ review.source | default: '원문' | escape }}{% if blog[2] == 'blog.naver.com' or blog[2] == 'm.blog.naver.com' %} · {{ blog[3] | escape }}{% endif %}</span></span>
+{% assign reviewer = review.source | default: '원문' %}
+{% if blog[2] == 'blog.naver.com' or blog[2] == 'm.blog.naver.com' %}{% assign reviewer = blog[3] %}{% endif %}
+<span class="source" title="{{ reviewer | escape }}">{{ reviewer | escape }}</span></span>
 {% if review.image and review.image != '' %}<img src="{{ review.image | escape }}" alt="">{% endif %}
 </a></li>
 {% endif %}

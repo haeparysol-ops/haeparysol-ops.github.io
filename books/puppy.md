@@ -24,5 +24,5 @@ praise: |-
 reviews:
   - title: "‘알로록’의 소망과 닮은 그림책"
     url: "https://www.instagram.com/p/DZhejwUGN3k/"
-    source: "인스타그램 · 책방 알로록"
+    source: "aarroocc_bookshop"
 ---
