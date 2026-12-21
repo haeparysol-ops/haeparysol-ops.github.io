@@ -232,7 +232,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% assign thumb = post.url | replace: '/notes/', '/images/notes/' | replace: '.html', '.jpg' %}
 {% assign photo = site.static_files | where: 'path', thumb | first %}
 <li><a href="{{ post.url | escape }}?v={{ site.time | date: '%s' }}">
-<em>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</em>
+<em>{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</em>
 <div>{% assign kind = post.title | split: ']' | first %}{% if kind contains '리뷰' %}<strong>{{ post.title | remove_first: kind | remove_first: ']' | strip | escape }}</strong>{% else %}<strong>{{ post.title | escape }}</strong>{% endif %}
 <p>{{ post.summary | default: "" | strip_html | truncate: 110 | escape_once }}</p>
 <time datetime="{{ post.posted | date: '%Y-%m-%d' }}">{{ post.posted | date: "%Y.%m.%d" }}</time></div>
