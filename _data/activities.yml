@@ -2,10 +2,13 @@ groups:
   - heading: "드라마 각본 작업"
     items:
       - title: "STUDIO&NEW"
+        detail: "(원작 : <메리 사이코>, <나의 미친 페미니스트 여자친구>)"
         url: "https://its-new.co.kr/studio/about.html"
       - title: "Studio S"
+        detail: "(원작 : <저주토끼>)"
         url: "https://s-studio.co.kr/"
       - title: "MERRYCHRISTMAS"
+        detail: "(원작 : <썅년의 미학>)"
   - heading: "영화제 참가"
     items:
       - title: "제25회 서울국제여성영화제(SIWFF) 제14회 피치&캐치"
