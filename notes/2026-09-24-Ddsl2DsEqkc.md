@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『당신과 내가 대화할 수 있을까』"
+title: "[책 리뷰] 『당신과 내가 대화할 수 있을까』 (정희진, 창비)"
 posted: "2026-09-24"
 summary: "말이 통하지 않는 명절에 읽어 본, 완벽한 소통을 내려놓는 법."
 external_url: "https://www.instagram.com/kimhaepary/p/Ddsl2DsEqkc/"

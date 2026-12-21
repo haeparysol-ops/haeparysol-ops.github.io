@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『레이빙』"
+title: "[책 리뷰] 『레이빙』 (매켄지 워크, 접촉면)"
 posted: "2025-12-21"
 summary: "🥃 얼마 전 혼자 클럽에 가서 술을 마시고 춤을 췄다. 그 누구의 시선도 신경 쓰지 않고 음악에 몸을 맡겨 무아지경이 되는 순간이 좋다. 1년에 두어 번은 이렇게 풀어야 한다. 잡생각이 사라지고,"
 external_url: "https://www.instagram.com/kimhaepary/p/DShWfaEkuKT/"

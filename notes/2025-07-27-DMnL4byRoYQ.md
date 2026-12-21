@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『아 지갑 놓고 나왔다』"
+title: "[책 리뷰] 『아 지갑 놓고 나왔다』 (미역의효능, 새잎)"
 posted: "2025-07-27"
 summary: "최근 인생작이 하나 더 생겼다."
 external_url: "https://www.instagram.com/kimhaepary/p/DMnL4byRoYQ/"

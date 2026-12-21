@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『소설가라는 이상한 직업 2』"
+title: "[책 리뷰] 『소설가라는 이상한 직업 2』 (장강명, 유유히)"
 posted: "2026-10-11"
 summary: "소설을 쓰는 일보다 매일 나를 의자에 앉히는 일이 더 어려울 때."
 external_url: "https://www.instagram.com/kimhaepary/p/DeWzggWEvqY/"

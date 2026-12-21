@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『떠오르는 숨』"
+title: "[책 리뷰] 『떠오르는 숨』 (알렉시스 폴린 검스, 접촉면)"
 posted: "2025-08-17"
 summary: "내가 수영을 좋아하는 이유는 숨을 참아야 하기 때문이다."
 external_url: "https://www.instagram.com/kimhaepary/p/DNcg5vIxrbd/"

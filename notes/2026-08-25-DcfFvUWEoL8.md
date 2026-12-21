@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "[책 리뷰] 『아무튼, 사주』"
+title: "[책 리뷰] 『아무튼, 사주』 (정홍칼리, 제철소)"
 posted: "2026-08-25"
 summary: "스무 해 전, 처음 찾아간 사주 카페에서 들은 한마디."
 external_url: "https://www.instagram.com/kimhaepary/p/DcfFvUWEoL8/"
