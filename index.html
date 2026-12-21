@@ -82,7 +82,7 @@ figure{margin-top:32px}
 .press-grid + .press-title{margin-top:64px}
 .press-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:60px 24px;text-align:left}
 .press-grid a{font-size:14px;line-height:1.65}
-.press-grid .caption time{white-space:nowrap;font-size:.9em;color:#666}
+.press-grid .caption time{display:inline;white-space:nowrap;margin:0;font-size:.9em;color:#666}
 .press-grid a:hover{text-decoration:none}
 .press-grid a:hover .caption,.press-grid a:focus-visible .caption{text-decoration:none;text-underline-offset:4px}
 .tile{display:grid;place-items:center;aspect-ratio:1;background:#f2f1ed;overflow:hidden;margin-bottom:15px;position:relative;container-type:inline-size}
@@ -229,7 +229,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% if post.cover and post.cover != '' %}<span class="tile"><img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}"></span>
 {% elsif post.thumbnail_url contains 'https://' %}<span class="tile"><img src="{{ post.thumbnail_url | escape }}" referrerpolicy="no-referrer" alt="{{ post.alt | escape }}" onerror="this.onerror=null;this.src+='?io=true&amp;size=thumbnail-stack_v1_0'"></span>
 {% else %}<span class="tile quote" aria-hidden="true">{{ post.source | default: 'NEWS' | escape }}</span>{% endif %}
-<span class="caption">{% if post.source and post.source != '' %}《{{ post.source | escape }}》, {% endif %}{{ post.title | escape }}{% if post.posted and post.posted != '' %} <time datetime="{{ post.posted | date: '%Y-%m-%d' }}">({{ post.posted | date: '%Y.%m.%d' }})</time>{% endif %}</span>{% if external == "https://" %}<span class="sr"> 새 창</span>{% endif %}
+<span class="caption">{% if post.source and post.source != '' %}《{{ post.source | escape }}》, {% endif %}{{ post.title | escape }}{% assign issue_date = post.published_on | default: site.data.news_dates[post.external_url] | default: post.posted %}{% if issue_date and issue_date != '' %} <time datetime="{{ issue_date | date: '%Y-%m-%d' }}">({{ issue_date | date: '%Y.%m.%d' }})</time>{% endif %}</span>{% if external == "https://" %}<span class="sr"> 새 창</span>{% endif %}
 </a>
 {% endfor %}
 {% if shown %}</div>{% endif %}
