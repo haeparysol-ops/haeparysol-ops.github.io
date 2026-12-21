@@ -127,7 +127,7 @@ figure{margin-top:32px}
 
 .notebook{max-width:760px;margin:auto;text-align:left}
 .ncover{display:flex;align-items:center;justify-content:center;gap:10%;padding:32px 0;background:#f7f7f6}
-.njacket{width:31%;aspect-ratio:3/4;background:center/cover url('/images/notes/jellyfish.jpg');box-shadow:0 6px 14px #0002;transform:rotate(-2deg)}
+.njacket{width:31%;aspect-ratio:3/4;background:center/cover url('/images/notes/tentacles.jpg');box-shadow:0 6px 14px #0002;transform:rotate(-2deg)}
 
 
 .nintro{width:42%;color:#555;font-size:14px}
@@ -254,7 +254,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% endif %}
 <div class="notebook" data-series="{{ group }}" {% if group == "notes-swim" %}hidden{% endif %}>
 <div class="ncover">
-<div class="njacket" role="img" aria-label="{% if group == 'notes-swim' %}은은한 무지갯빛 촉수를 위로 펼친 해파리{% else %}어두운 물속에 촉수를 펼친 해파리{% endif %}"></div>
+<div class="njacket" role="img" aria-label="{% if group == 'notes-swim' %}은은한 무지갯빛 촉수를 위로 펼친 해파리{% else %}어두운 물속에 은은한 무지갯빛 촉수를 아래로 펼친 해파리{% endif %}"></div>
 <div class="nintro"><h3>{% if group == "notes" %}해파리의 촉수 : 읽고 본 것들{% else %}해파리의 유영{% endif %}</h3>김해솔 · 총 {{ group_posts | size }}편{% if group == "notes" %}<p>나를 통과한 이야기들</p>{% endif %}</div>
 </div>
 <ol class="nlist">
