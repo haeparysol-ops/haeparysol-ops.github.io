@@ -1,7 +1,7 @@
 ---
 layout: entry
 area: notes
-title: "세상에 없는 나의 기억들"
+title: "[책 리뷰] 『세상에 없는 나의 기억들』 (리베카 솔닛, 창비)"
 posted: "2024-12-16"
 summary: "12일간 네번의 광장을 거치며 진짜 촛불을 들기도, 응원봉이나 LED봉을 들기도 했는데 그때 마음속 떠오른 질문. 내가 만드는 이야기는 이 촛불의 온기 혹은 내 옆사람이 주는 온기 정도는 있을까. "
 external_url: "https://www.instagram.com/p/DDpE_cUPmNT/"
