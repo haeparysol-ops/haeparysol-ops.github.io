@@ -148,7 +148,7 @@ figure{margin-top:32px}
 body a,body a .ig-label{text-decoration:none}
 body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
 body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
-.genre{font:normal 12px/1.5 sans-serif;color:#666;margin-right:10px;vertical-align:2px;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -225,7 +225,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 <div class="notebook">
 <div class="ncover">
 <div class="njacket" role="img" aria-label="어두운 물속에 촉수를 펼친 해파리"></div>
-<div class="nintro"><h3>해파리의 촉수 : 읽고 본 것들</h3>김해솔 · 총 {{ entries | size }}편<p>책을 덮고, 영화가 끝나고, 전시장을 나선 뒤에도 남아 있는 문장과 장면들.</p></div>
+<div class="nintro"><h3>해파리의 촉수 : 읽고 본 것들</h3>김해솔 · 총 {{ entries | size }}편<p>나를 통과한 이야기들</p></div>
 </div>
 <ol class="nlist">
 {% for post in entries %}
@@ -233,7 +233,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% assign photo = site.static_files | where: 'path', thumb | first %}
 <li><a href="{{ post.url | escape }}?v={{ site.time | date: '%s' }}">
 <em>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</em>
-<div>{% assign kind = post.title | split: ']' | first %}{% if kind contains '리뷰' %}<small class="genre">{{ kind | remove: '[' | remove: '리뷰' | strip | escape }}</small><strong>{{ post.title | remove_first: kind | remove_first: ']' | strip | escape }}</strong>{% else %}<strong>{{ post.title | escape }}</strong>{% endif %}
+<div>{% assign kind = post.title | split: ']' | first %}{% if kind contains '리뷰' %}<strong>{{ post.title | remove_first: kind | remove_first: ']' | strip | escape }}</strong>{% else %}<strong>{{ post.title | escape }}</strong>{% endif %}
 <p>{{ post.summary | default: "" | strip_html | truncate: 110 | escape_once }}</p>
 <time datetime="{{ post.posted | date: '%Y-%m-%d' }}">{{ post.posted | date: "%Y.%m.%d" }}</time></div>
 {% if photo or post.cover %}<img src="{{ post.cover | default: thumb | escape }}" alt="">{% endif %}

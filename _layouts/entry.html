@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head>
+{% assign display_title = page.title %}
+{% if page.area == 'notes' %}
+{% assign kind = page.title | split: ']' | first %}
+{% if kind contains '리뷰' %}{% assign display_title = page.title | remove_first: kind | remove_first: ']' | strip %}{% endif %}
+{% endif %}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
-<title>{{ page.title | escape }} — 김해솔</title>
+<title>{{ display_title | escape }} — 김해솔</title>
 <meta name="description" content="{{ page.summary | default: content | strip_html | strip_newlines | truncate: 150 | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
-<meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:type" content="article"><meta property="og:title" content="{{ display_title | escape }}">
 {% if page.cover and page.cover != '' %}<meta property="og:image" content="{{ page.cover | absolute_url | escape }}">{% endif %}
 <style>body{background:#fafaf9;color:#171717;max-width:660px;margin:auto;padding:4vh 7vw;font:18px/1.95 Batang,serif;word-break:keep-all;overflow-wrap:anywhere}nav,footer{display:flex;justify-content:space-between;border-bottom:1px solid;padding:20px 0;font:13px Arial;letter-spacing:.1em}a{color:inherit}nav a,footer a{text-decoration:none}a:hover{text-decoration:none}h1{font:normal clamp(27px,5vw,42px)/1.45 Batang,serif;margin:15px 0 40px}article{margin:9vh 0}time{font:13px Arial;color:#555}img{display:block;max-width:100%;height:auto;margin:30px auto}blockquote{margin:2em 0;padding-left:1em;border-left:2px solid}pre,table{overflow:auto;display:block}footer{border-top:1px solid;border-bottom:none}{% if page.area == 'notes' %}
 body{background:white;color:#131313;font:16px/1.95 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -23,15 +28,15 @@ body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visibl
 body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
 </style></head><body>
 <nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}">{{ page.area | upcase }}</a></nav>
-<article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ page.title | escape }}</h1>
-{% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: page.title | escape }}">{% endif %}
+<article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ display_title | escape }}</h1>
+{% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: display_title | escape }}">{% endif %}
 {% assign ig_prefix = page.external_url | slice: 0, 26 %}
 {% if page.area == 'notes' and ig_prefix == 'https://www.instagram.com/' and page.external_url contains '/p/' %}
 {% assign post_id = page.external_url | split: '/p/' | last | split: '/' | first | split: '?' | first %}
 <div class="ig-post">
 <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/{{ post_id | escape }}/" data-instgrm-version="14" data-instgrm-captioned></blockquote>
 <script async src="https://www.instagram.com/embed.js"></script>
-{% if content contains 'instagram-link' %}{% else %}<details open><summary>작가 감상문만 텍스트로 읽기</summary>{{ content }}</details>{% endif %}
+{% if content contains 'instagram-link' %}{% else %}<details open><summary>감상문만 텍스트로 읽기</summary>{{ content }}</details>{% endif %}
 <script>
 const box=document.querySelector('.ig-post');
 const fallback=box.querySelector('details');
