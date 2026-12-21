@@ -24,15 +24,19 @@ figcaption{margin-top:12px}
 article{max-width:600px;margin:auto;white-space:pre-wrap;font-size:16px;line-height:1.95}
 footer{margin-top:46px;padding:20px 0;border-top:1px solid #bbb}
 @media(max-width:600px){main{padding:25px 0}header{margin:30px auto 24px}article{font-size:15px}}
+
+body a,body a .ig-label{text-decoration:none}
+body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
+body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
 </style>
 </head>
 <body><main>
-<nav><a href="/#{{ page.area | default: "works" }}">← {% if page.area == "news" %}NEWS{% else %}WORKS{% endif %}</a><a href="/">김해솔</a></nav>
+<nav><a href="/#{{ page.area | default: "works" }}">{% if page.area == "news" %}NEWS{% else %}WORKS{% endif %}</a><a href="/">김해솔</a></nav>
 <header><small>{{ page.category | escape }} · {{ page.period | escape }}</small>
 <h1>{{ page.title | escape }}</h1>
 {% if page.detail %}{{ page.detail | escape }}{% endif %}</header>
 <figure>{% if page.cover %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}">{% endif %}
 <figcaption>{{ page.credit | escape }} · {{ page.posted | escape }} 게시</figcaption></figure>
 <article>{{ page.caption | escape }}</article>
-<footer><a href="/#{{ page.area | default: "works" }}">← {% if page.area == "news" %}NEWS{% else %}WORKS{% endif %} 목록</a><a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램 원문 보기 ↗</a></footer>
+<footer><a href="/#{{ page.area | default: "works" }}">{% if page.area == "news" %}NEWS{% else %}WORKS{% endif %} 목록</a><a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램 원문 보기</a></footer>
 </main></body></html>
