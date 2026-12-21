@@ -105,6 +105,17 @@ figure{margin-top:32px}
 .notes-board :is(th,td):nth-child(2){padding:0 6px}
 .notes-board th,.notes-board td:not(:nth-child(2)){font-size:12px}
 }
+.activity-list{max-width:772px;margin:0 auto;text-align:left;line-height:1.65}
+.activity-group{display:grid;grid-template-columns:185px minmax(0,1fr);gap:16px;border-top:1px solid #ccc;padding:27px 0 32px}
+.activity-group:first-child{border-color:#222}
+.activity-group h3{font-size:16px;margin:0;font-weight:600}
+.activity-group ul{list-style:none;padding:0;margin:0}
+.activity-group li{display:flex;gap:14px;align-items:baseline}
+.activity-group li+li{margin-top:9px}
+.activity-group li.dated+li{margin-top:17px}
+.activity-date{flex:0 0 84px;font-size:13px;font-variant-numeric:tabular-nums;color:#555}
+.activity-group small{display:block;font-size:13px;color:#555;margin-top:2px}
+@media(max-width:720px){.activity-group{grid-template-columns:1fr;padding:21px 0 25px}.activity-group li{gap:9px;font-size:14px}.activity-date{flex-basis:73px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -186,10 +197,25 @@ figure{margin-top:32px}
 {% else %}<tr><td colspan="3">{{ home.notes | escape }}</td></tr>{% endfor %}
 </tbody></table>
 {% else %}
+<div class="activity-list">
+{% for group in site.data.activities.groups %}
+<div class="activity-group">
+<h3>{{ group.heading | escape }}</h3>
+<ul>
+{% for item in group.items %}
+<li{% if item.period %} class="dated"{% endif %}>
+{% if item.period %}<span class="activity-date">{{ item.period | escape }}</span>{% endif %}
+<span>{{ item.title | escape }}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
+</li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 {% for post in entries %}
 {% assign external = post.external_url | slice: 0, 8 %}
 <a class="post" {% if area == "notes" and external == "https://" %}href="{{ post.external_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="{{ post.url | escape }}"{% endif %}>{% if post.cover and post.cover != '' %}<img loading="lazy" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">{% endif %}{% if area == "news" and post.source and post.source != "" %}<small>{{ post.source | escape }}</small>{% else %}<time>{{ post.posted | date: "%Y.%m.%d" }}</time>{% endif %}<strong>{{ post.title | escape }}{% if area == "notes" and external == "https://" %} ↗<span class="sr"> 새 창</span>{% endif %}</strong>{{ post.summary | escape }}</a>
-{% else %}<div class="copy">{{ home[area] | escape }}</div>{% endfor %}
+{% endfor %}
 {% endif %}
 </section>
 {% endfor %}

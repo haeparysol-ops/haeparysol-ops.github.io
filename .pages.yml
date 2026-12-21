@@ -77,6 +77,25 @@ content:
       - { name: cover, label: 대표 이미지, type: image }
       - { name: alt, label: 이미지 설명, type: string }
       - { name: body, label: 본문, type: rich-text, required: true }
+  - name: activities
+    label: WORKS · 활동 이력
+    type: file
+    path: _data/activities.yml
+    fields:
+      - name: groups
+        label: 활동 분야
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: 분야명, type: string, required: true }
+          - name: items
+            label: 활동 내역
+            type: object
+            list: true
+            fields:
+              - { name: period, label: 연도 또는 날짜, type: string }
+              - { name: title, label: 활동명 또는 단체명, type: string, required: true }
+              - { name: detail, label: 장소 및 참여 내용, type: string }
   - name: works
     label: WORKS · 창작 작품
     type: collection
