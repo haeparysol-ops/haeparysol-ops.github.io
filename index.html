@@ -105,7 +105,7 @@ figure{margin-top:32px}
 .notes-board :is(th,td):nth-child(2){padding:0 6px}
 .notes-board th,.notes-board td:not(:nth-child(2)){font-size:12px}
 }
-.activity-list{max-width:772px;margin:0 auto;text-align:left;line-height:1.65}
+.activity-list{max-width:960px;margin:0 auto;text-align:left;line-height:1.65}
 .activity-group{display:grid;grid-template-columns:185px minmax(0,1fr);gap:16px;border-top:1px solid #ccc;padding:27px 0 32px}
 .activity-group:first-child{border-color:#222}
 .activity-group h3{font-size:16px;margin:0;font-weight:600}
@@ -117,12 +117,12 @@ figure{margin-top:32px}
 .activity-group small{display:block;font-size:13px;color:#555;margin-top:2px}
 @media(max-width:720px){.activity-group{grid-template-columns:1fr;padding:21px 0 25px}.activity-group li{gap:9px;font-size:14px}.activity-date{flex-basis:73px;font-size:12px}}
 .activity-group .company-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.activity-group.fairs small{display:inline;margin:0}
-.fairs small::before{content:" — "}
-.fairs .activity-date{flex-basis:68px}
-.activity-group.fairs li.dated+li{margin-top:10px}
-@media(max-width:850px){.activity-group.fairs{grid-template-columns:1fr}}
-@media(max-width:560px){.fairs .activity-date{flex-basis:57px}.activity-group.fairs small{font-size:12px}}
+.activity-group.inline-activity small{display:inline;margin:0}
+.inline-activity small::before{content:" — "}
+.inline-activity .activity-date{flex-basis:84px}
+.activity-group.inline-activity li.dated+li{margin-top:10px}
+@media(max-width:1040px){.activity-list .activity-group{grid-template-columns:1fr;gap:14px}}
+@media(max-width:560px){.inline-activity .activity-date{flex-basis:73px}.activity-group.inline-activity small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -206,7 +206,7 @@ figure{margin-top:32px}
 {% else %}
 <div class="activity-list">
 {% for group in site.data.activities.groups %}
-<div class="activity-group{% if group.heading == '북페어 참가' %} fairs{% endif %}">
+<div class="activity-group{% if group.heading == '북페어 참가' or group.heading == '글쓰기·북토크 강연' or group.heading == '후원·기부' %} inline-activity{% endif %}">
 <h3>{{ group.heading | escape }}</h3>
 <ul>
 {% for item in group.items %}
