@@ -10,7 +10,6 @@ trim_size: 110 × 180 mm
 summary: |
   상황에 맞춰 신을 매칭해주는 서비스, ‘신(神)부름센터'
   죽기 직전 연결된 낯선 신…슬라임도살자?
-  K-오컬트 블랙코미디, 제주 무속 신화 ‘지장본풀이’의 재해석
   교보문고 스토리대상 수상 작가 김해솔 신작
 cover: /images/books/slime.jpg
 print_url: https://product.kyobobook.co.kr/detail/S000220215712
