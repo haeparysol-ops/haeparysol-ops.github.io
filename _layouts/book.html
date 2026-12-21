@@ -36,19 +36,21 @@ main{width:87%}.hero,section{display:block}.hero{margin:40px auto 64px}
 img{width:65%;max-width:260px;margin:0 auto 35px}
 h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{display:inline;margin-right:10px}
 }
-.reader-reviews{min-width:0;margin:0;padding:0;list-style:none;font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.reader-reviews li+li{border-top:1px solid #e5e5e5}
-.reader-reviews .row{display:flex;align-items:flex-start;gap:18px;padding:26px 0;line-height:1.55;text-decoration:none!important}
-.reader-reviews li:first-child .row{padding-top:0}
-.reader-reviews em{font:normal 18px/1.6 Georgia,serif;color:#666}
-.reader-reviews .details{flex:1;min-width:0;overflow-wrap:anywhere}
-.reader-reviews .subject{display:block;font-size:18px;font-weight:400;letter-spacing:-.035em}
-.reader-reviews .excerpt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:normal;font-size:14px;color:#666;margin:6px 0 0;line-height:1.65}
-.reader-reviews .source{display:block;font-size:12px;color:#666;margin-top:12px}
-.reader-reviews img{width:112px;height:112px;object-fit:cover;margin:0;flex:none}
-.reader-reviews img.jacket{object-fit:contain;background:#f8f8f7;padding:7px}
-@media(max-width:660px){.reader-reviews .row{gap:9px;padding:20px 0}.reader-reviews .subject{font-size:15px}.reader-reviews em,.reader-reviews .excerpt{font-size:13px}.reader-reviews img{width:21vw;height:21vw}}
-
+.stores a{display:inline-flex;align-items:center;gap:4px}
+.hero>div{min-width:0}
+#reviews{margin-top:17px;border-top:1px solid #ddd;padding-top:12px;scroll-margin-top:24px}
+#reviews h2{font-size:13px;margin:0 0 4px}
+#reviews h2:before{display:none}
+.reader-reviews{margin:0;padding:0;list-style:none}
+.reader-reviews li+li{border-top:1px solid #eee}
+.reader-reviews .row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;line-height:1.45}
+.reader-reviews em{font:normal 13px/1.5 Georgia,serif;color:#777}
+.reader-reviews .details{flex:1;min-width:0}
+.reader-reviews .subject{display:block;font-size:13px;font-weight:400;letter-spacing:-.025em}
+.reader-reviews .source,.reader-reviews .excerpt{display:block;font-size:12px;color:#666;margin-top:2px}
+.reader-reviews .excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reader-reviews img{width:44px;height:44px;object-fit:cover;margin:0;flex:none}
+@media(min-width:661px){.hero:has(#reviews){margin-bottom:78px}}
 body a,body a .ig-label{text-decoration:none}
 body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
 body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
@@ -64,10 +66,11 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 {% when 'puppy' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=364997164' %}
 {% endcase %}
 {% endif %}
+{% capture outbound %}<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg>{% endcapture %}
 {% capture stores %}<div class="stores">
-{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="교보문고 (새 창)">교보문고</a>{% endif %}
-{% if aladin contains 'https://' %}<a href="{{ aladin | escape }}" target="_blank" rel="noopener noreferrer" aria-label="알라딘 (새 창)">알라딘</a>{% endif %}
-{% if page.yes24_url contains 'https://' %}<a href="{{ page.yes24_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="예스24 (새 창)">예스24</a>{% endif %}
+{% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="교보문고 (새 창)">교보문고{{ outbound }}</a>{% endif %}
+{% if aladin contains 'https://' %}<a href="{{ aladin | escape }}" target="_blank" rel="noopener noreferrer" aria-label="알라딘 (새 창)">알라딘{{ outbound }}</a>{% endif %}
+{% if page.yes24_url contains 'https://' %}<a href="{{ page.yes24_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="예스24 (새 창)">예스24{{ outbound }}</a>{% endif %}
 </div>{% endcapture %}
 <main><article>
 <div class="hero">
@@ -77,6 +80,23 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <div>{{ page.tagline | escape }}</div><small>{{ page.original_title | escape }}</small>
 <p><a href="/#about">김해솔</a> 지음{% if page.illustrator and page.illustrator != '' %}<br>{{ page.illustrator | escape }} 그림{% endif %}</p>
 <p>{{ page.summary | escape | newline_to_br }}</p>{{ stores }}
+{% if page.reviews.size > 0 %}
+<div id="reviews" role="region" aria-label="독자 리뷰"><h2>리뷰</h2><ol class="reader-reviews">
+{% for review in page.reviews %}
+{% assign prefix = review.url | slice: 0, 8 %}
+{% if prefix == "https://" and review.title != '' %}
+{% assign blog = review.url | split: '/' %}
+<li><a class="row" href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer">
+<em>{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</em>
+<span class="details"><strong class="subject">{{ review.title | escape }}</strong>
+{% if review.summary and review.summary != '' %}<span class="excerpt">{{ review.summary | escape }}</span>{% endif %}
+<span class="source">{{ review.source | default: '원문' | escape }}{% if blog[2] == 'blog.naver.com' or blog[2] == 'm.blog.naver.com' %} · {{ blog[3] | escape }}{% endif %}</span></span>
+{% if review.image and review.image != '' %}<img src="{{ review.image | escape }}" alt="">{% endif %}
+</a></li>
+{% endif %}
+{% endfor %}
+</ol></div>
+{% endif %}
 {% if page.press_url contains 'https://' %}<a class="press" href="{{ page.press_url | escape }}">보도자료</a>{% endif %}
 </div></div>
 {% assign part = page.praise | strip %}
@@ -99,25 +119,9 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <dt>출간일</dt><dd>{{ page.published_on | date: '%Y.%m.%d' }}</dd>
 {% if page.isbn %}<dt>ISBN</dt><dd>{{ page.isbn | escape }}</dd>{% endif %}
 </dl><div class="copy">{{ page.specs | escape }}</div></div></section>
-<section><h2>구매 안내</h2>{{ stores }}</section>
+
 {% if page.press_url contains 'https://' %}<section><h2>보도자료</h2><a href="{{ page.press_url | escape }}">보도자료 보기</a></section>{% endif %}
-{% if page.reviews.size > 0 %}
-<section id="reviews"><h2>리뷰</h2><ol class="reader-reviews">
-{% for review in page.reviews %}
-{% assign prefix = review.url | slice: 0, 8 %}
-{% if prefix == "https://" and review.title != '' %}
-{% assign blog = review.url | split: '/' %}
-<li><a class="row" href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer">
-<em>{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}</em>
-<span class="details"><strong class="subject">{{ review.title | escape }}</strong>
-{% if review.summary and review.summary != '' %}<span class="excerpt">{{ review.summary | escape }}</span>{% endif %}
-<span class="source">{{ review.source | default: '원문' | escape }}{% if blog[2] == 'blog.naver.com' or blog[2] == 'm.blog.naver.com' %} · {{ blog[3] | escape }}{% endif %}</span></span>
-{% if review.image and review.image != '' %}<img src="{{ review.image | escape }}" alt="">{% elsif page.cover %}<img class="jacket" src="{{ page.cover | escape }}" alt="">{% endif %}
-</a></li>
-{% endif %}
-{% endfor %}
-</ol></section>
-{% endif %}
+
 </article></main>
 <footer><a href="/#books">BOOKS 목록</a></footer>
 <script>
