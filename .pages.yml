@@ -95,8 +95,26 @@ content:
             fields:
               - { name: period, label: 연도 또는 날짜, type: string }
               - { name: title, label: 활동명 또는 단체명, type: string, required: true }
-              - { name: url, label: 연결 주소 (https), type: string }
+              - { name: url, label: 연결 주소 (내부 경로 또는 https), type: string }
               - { name: detail, label: 장소 및 참여 내용, type: string }
+  - name: archive
+    label: WORKS · 상세 페이지
+    type: collection
+    path: activities
+    format: yaml-frontmatter
+    filename: '{primary}.html'
+    fields:
+      - { name: layout, type: string, hidden: true, default: activity }
+      - { name: title, label: 활동명, type: string, required: true }
+      - { name: category, label: 분야, type: string }
+      - { name: period, label: 행사 시기, type: string }
+      - { name: detail, label: 장소 및 참여 내용, type: string }
+      - { name: posted, label: 게시일, type: string }
+      - { name: credit, label: 출처, type: string }
+      - { name: cover, label: 대표 사진, type: image }
+      - { name: alt, label: 사진 설명, type: string }
+      - { name: source_url, label: 인스타그램 원문, type: string }
+      - { name: caption, label: 본문, type: text }
   - name: works
     label: WORKS · 창작 작품
     type: collection

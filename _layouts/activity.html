@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} — WORKS — 김해솔</title>
+<link rel="icon" href="/images/favicon.svg">
+<meta property="og:image" content="https://kimhaesol.com{{ page.cover | escape }}">
+<meta name="description" content="{{ page.caption | strip_newlines | truncate: 140 | escape }}">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#131313;background:#fff;font:15px/1.8 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;width:88%;margin:0 auto;padding:42px 0}
+a{color:inherit;text-underline-offset:4px}
+nav,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+nav{border-bottom:1px solid;padding-bottom:15px}
+nav a{text-decoration:none;letter-spacing:.08em}
+header{text-align:center;margin:42px auto 32px;max-width:620px}
+h1{font-size:clamp(22px,3vw,29px);line-height:1.45;letter-spacing:-.035em;margin:10px 0;text-wrap:balance}
+small,figcaption{font-size:13px;color:#565656}
+figure{margin:0 auto 32px;text-align:center}
+img{max-width:100%;max-height:75vh;width:auto;height:auto;display:block;margin:auto}
+figcaption{margin-top:12px}
+article{max-width:600px;margin:auto;white-space:pre-wrap;font-size:16px;line-height:1.95}
+footer{margin-top:46px;padding:20px 0;border-top:1px solid #bbb}
+@media(max-width:600px){main{padding:25px 0}header{margin:30px auto 24px}article{font-size:15px}}
+</style>
+</head>
+<body><main>
+<nav><a href="/#works">← WORKS</a><a href="/">김해솔</a></nav>
+<header><small>{{ page.category | escape }} · {{ page.period | escape }}</small>
+<h1>{{ page.title | escape }}</h1>
+{% if page.detail %}{{ page.detail | escape }}{% endif %}</header>
+<figure><img src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}">
+<figcaption>{{ page.credit | escape }} · {{ page.posted | escape }} 게시</figcaption></figure>
+<article>{{ page.caption | escape }}</article>
+<footer><a href="/#works">← WORKS 목록</a><a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램 원문 보기 ↗</a></footer>
+</main></body></html>
