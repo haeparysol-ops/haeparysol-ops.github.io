@@ -39,9 +39,9 @@ h1{font-size:26px}section{padding:32px 0 42px}h2{margin-bottom:18px}h2:before{di
 .stores a{display:inline-flex;align-items:center;gap:4px}
 .hero>div{min-width:0}
 #reviews{margin-top:17px;padding-top:12px;scroll-margin-top:24px}
-#reviews h2{font-size:13px;margin:0;padding-bottom:4px;border-bottom:1px solid #ddd}
+#reviews h2{font-size:13px;margin:0;padding-bottom:4px}
 #reviews h2:before{display:none}
-.reader-reviews{margin:0;padding:0;list-style:none}
+.reader-reviews{margin:0;padding:0;list-style:none;border-block:1px solid #ddd}
 .reader-reviews li+li{border-top:1px solid #eee}
 .reader-reviews .row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;line-height:1.45}
 .reader-reviews em{font:normal 13px/1.5 Georgia,serif;color:#777}
@@ -60,14 +60,14 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 .hero:has(#reviews)>img{align-self:end}
 .hero:has(#reviews)>div{display:flex;flex-direction:column}
 #reviews{flex:1;display:flex;flex-direction:column}
-.reader-reviews{flex:1;display:grid;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr)}
-.reader-reviews li{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;position:relative}
+.reader-reviews{flex:0 0 auto;display:grid;grid-auto-rows:minmax(47.25px,auto);grid-template-columns:minmax(0,1fr)}
+.reader-reviews li{display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative}
 .reader-reviews li+li{border-top:0}
-.reader-reviews li+li:before{content:"";position:absolute;top:calc(50% - 10px);left:0;right:0;border-top:1px solid #eee;pointer-events:none}
-.reader-reviews li .row{padding:6px 0 0}
-.hero:has(.reader-reviews li+li) .book-meta{padding-bottom:9px}
-#reviews:has(li+li){flex:0 0 auto;margin-top:auto}
-.reader-reviews:has(li+li){grid-auto-rows:minmax(47.25px,auto)}
+.reader-reviews li+li:before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid #eee;pointer-events:none}
+.reader-reviews li .row{padding:6px 0}
+.hero:has(#reviews) .book-meta{padding-bottom:9px}
+#reviews{flex:0 0 auto;margin-top:auto}
+
 .hero:has(#reviews) .press{order:-1;margin:0}
 }
 </style></head><body>
