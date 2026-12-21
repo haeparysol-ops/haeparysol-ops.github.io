@@ -6,7 +6,7 @@ posted: "2026-02-07"
 summary: "작년 크리스마스 주간에 혼자 워케이션 겸 제주에 갔다가 읽은 책. 히스테리안(@hysterian.public ) 에서 나온 책 <여자>(leftovers)(김민주). 당시 단편소설을 수정하면서 이 "
 external_url: "https://www.instagram.com/p/DUcqywCkiad/"
 ---
-<p>작년 크리스마스 주간에 혼자 워케이션 겸 제주에 갔다가 읽은 책. 히스테리안(@hysterian.public ) 에서 나온 책 &lt;여자&gt;(leftovers)(김민주). 당시 단편소설을 수정하면서 이 책을 읽었는데, 내내 한 단어가 떠올랐다.</p>
+<p>작년 크리스마스 주간에 혼자 워케이션 겸 제주에 갔다가 읽은 책. 히스테리안(<a href="https://www.instagram.com/hysterian.public/" target="_blank" rel="noopener noreferrer">@hysterian.public</a> ) 에서 나온 책 &lt;여자&gt;(leftovers)(김민주). 당시 단편소설을 수정하면서 이 책을 읽었는데, 내내 한 단어가 떠올랐다.</p>
 
 <p>‘삼투압 과정’</p>
 
