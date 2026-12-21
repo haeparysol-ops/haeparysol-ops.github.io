@@ -15,10 +15,12 @@
 body{background:white;color:#131313;font:16px/1.95 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1{font-family:inherit;font-weight:700;font-size:clamp(24px,4vw,32px);letter-spacing:-.035em}
 article{margin:7vh 0 48px}p{margin:0 0 1.45em}
-.ig-post{max-width:540px;margin:auto}
-.ig-post .instagram-media{margin:0 auto!important;width:100%!important;min-width:0!important;padding:0;border:0}
-.ig-post details{margin-top:24px;border-top:1px solid #ddd}
-.ig-post summary{cursor:pointer;font-size:14px;padding:12px 0}
+.album{margin:0 0 36px}
+.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;background:#fafafa}
+.frames img{margin:0;width:100%;height:clamp(250px,108vw,580px);object-fit:contain;flex:0 0 100%;scroll-snap-align:center}
+.album-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:5px;font:13px Arial;color:#555}
+.album-controls button{background:none;color:#222;border:none;font-size:20px;cursor:pointer;padding:8px 12px}
+.album-controls button:disabled{opacity:.25;cursor:default}
 .instagram-link{display:inline-block;margin-top:20px;font-size:14px;text-underline-offset:5px}
 nav,footer{border-color:#ccc;letter-spacing:.03em}
 {% endif %}
@@ -29,22 +31,34 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 </style></head><body>
 <nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}{% if page.area == 'notes' and page.series == '해파리의 유영' %}-swim{% endif %}">{{ page.area | upcase }}</a></nav>
 <article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ display_title | escape }}</h1>
-{% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: display_title | escape }}">{% endif %}
-{% assign ig_prefix = page.external_url | slice: 0, 26 %}
-{% if page.area == 'notes' and ig_prefix == 'https://www.instagram.com/' and page.external_url contains '/p/' %}
-{% assign post_id = page.external_url | split: '/p/' | last | split: '/' | first | split: '?' | first %}
-<div class="ig-post">
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/{{ post_id | escape }}/" data-instgrm-version="14" data-instgrm-captioned></blockquote>
-<script async src="https://www.instagram.com/embed.js"></script>
-{% if content contains 'instagram-link' %}{% else %}<details open><summary>감상문만 텍스트로 읽기</summary>{{ content }}</details>{% endif %}
-<script>
-const box=document.querySelector('.ig-post');
-const fallback=box.querySelector('details');
-const watcher=new MutationObserver(()=>{const frame=box.querySelector('iframe');if(frame && frame.getBoundingClientRect().height>650){if(fallback)fallback.open=false;watcher.disconnect()}});
-watcher.observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['style','height']});
-fallback?.querySelector('summary').addEventListener('click',()=>watcher.disconnect());
-</script>
-<a class="instagram-link" href="{{ page.external_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램에서 원문 보기</a>
+{% assign album = site.data.note_photos[page.url] %}
+{% if page.area == 'notes' and album %}
+<div class="album">
+<div class="frames" role="region" aria-label="사진 모음" tabindex="0">
+{% for picture in album %}<img src="{% if forloop.first and page.cover and page.cover != '' %}{{ page.cover | escape }}{% else %}{{ picture | escape }}{% endif %}" alt="{{ display_title | escape }} 사진 {{ forloop.index }}" {% unless forloop.first %}loading="lazy"{% endunless %}>{% endfor %}
 </div>
-{% else %}{{ content }}{% endif %}
+{% if album.size > 1 %}
+<div class="album-controls"><button type="button" aria-label="이전 사진" disabled>‹</button><span aria-live="polite">1 / {{ album.size }}</span><button type="button" aria-label="다음 사진">›</button></div>
+<script>
+const frames=document.querySelector('.frames'), [prev,next]=document.querySelectorAll('.album-controls button');
+const count=frames.children.length;
+function syncAlbum(){
+ const index=Math.round(frames.scrollLeft/frames.clientWidth);
+ prev.disabled=index<=0;
+ next.disabled=index>=count-1;
+ document.querySelector('.album-controls span').textContent=(index+1)+' / '+count;
+}
+prev.onclick=()=>frames.scrollBy(-frames.clientWidth,0);
+next.onclick=()=>frames.scrollBy(frames.clientWidth,0);
+frames.addEventListener('scroll',syncAlbum);
+window.addEventListener('resize',syncAlbum);
+</script>
+{% endif %}
+</div>
+{% elsif page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: display_title | escape }}">{% endif %}
+<div class="entry-body">{{ content }}</div>
+{% assign ig_prefix = page.external_url | slice: 0, 26 %}
+{% if page.area == 'notes' and ig_prefix == 'https://www.instagram.com/' %}
+<a class="instagram-link" href="{{ page.external_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램에서 원문 보기</a>
+{% endif %}
 </article><footer><a href="/#{{ page.area }}{% if page.area == 'notes' and page.series == '해파리의 유영' %}-swim{% endif %}">{{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>
