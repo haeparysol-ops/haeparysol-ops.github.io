@@ -1,5 +1,7 @@
 ---
-cover: /dfa36b2f0b8ff4e3.jpg
+cover: /images/books/slime.jpg
+display_order: 2
+aladin_url: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=395356733
 layout: "book"
 slug: "slime"
 title: "슬라임도살자 본풀이"

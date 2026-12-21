@@ -31,11 +31,13 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 </style></head><body>
 <nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}{% if page.area == 'notes' and page.series == '해파리의 유영' %}-swim{% endif %}">{{ page.area | upcase }}</a></nav>
 <article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ display_title | escape }}</h1>
-{% assign album = site.data.note_photos[page.url] %}
-{% if page.area == 'notes' and album %}
+{% assign album = '' | split: ',' %}
+{% if page.cover and page.cover != '' %}{% assign album = album | push: page.cover %}{% endif %}
+{% if page.gallery.size > 0 %}{% assign album = album | concat: page.gallery %}{% endif %}
+{% if page.area == 'notes' and album.size > 0 %}
 <div class="album">
 <div class="frames" role="region" aria-label="사진 모음" tabindex="0">
-{% for picture in album %}<img src="{% if forloop.first and page.cover and page.cover != '' %}{{ page.cover | escape }}{% else %}{{ picture | escape }}{% endif %}" alt="{{ display_title | escape }} 사진 {{ forloop.index }}" {% unless forloop.first %}loading="lazy"{% endunless %}>{% endfor %}
+{% for picture in album %}<img src="{{ picture | escape }}" alt="{{ display_title | escape }} 사진 {{ forloop.index }}" {% unless forloop.first %}loading="lazy"{% endunless %}>{% endfor %}
 </div>
 {% if album.size > 1 %}
 <div class="album-controls"><button type="button" aria-label="이전 사진" disabled>‹</button><span aria-live="polite">1 / {{ album.size }}</span><button type="button" aria-label="다음 사진">›</button></div>

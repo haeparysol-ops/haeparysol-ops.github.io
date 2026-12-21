@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-09-24-Ddsl2DsEqkc.jpg
+gallery: ["/images/notes/2026-09-24-Ddsl2DsEqkc-1.jpg","/images/notes/2026-09-24-Ddsl2DsEqkc-2.jpg","/images/notes/2026-09-24-Ddsl2DsEqkc-3.jpg"]
 title: "[책 리뷰] 『당신과 내가 대화할 수 있을까』 (정희진, 창비)"
 posted: "2026-09-24"
 summary: "말이 통하지 않는 명절에 읽어 본, 완벽한 소통을 내려놓는 법."

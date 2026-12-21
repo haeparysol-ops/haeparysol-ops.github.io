@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-08-28-Dcm4Nvxkmoe.jpg
+gallery: ["/images/notes/2026-08-28-Dcm4Nvxkmoe-1.jpg","/images/notes/2026-08-28-Dcm4Nvxkmoe-2.jpg","/images/notes/2026-08-28-Dcm4Nvxkmoe-3.jpg"]
 title: "[책 리뷰] 『얽힌 공감』 (로리 그루언, 프레스 탁!)"
 posted: "2026-08-28"
 summary: "책을 읽다 떠오른 동네 식당의 고양이와 그 목에 매인 줄."

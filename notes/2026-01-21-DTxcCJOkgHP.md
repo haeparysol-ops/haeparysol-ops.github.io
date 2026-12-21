@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-01-21-DTxcCJOkgHP.jpg
+gallery: ["/images/notes/2026-01-21-DTxcCJOkgHP-1.jpg","/images/notes/2026-01-21-DTxcCJOkgHP-2.jpg","/images/notes/2026-01-21-DTxcCJOkgHP-3.jpg","/images/notes/2026-01-21-DTxcCJOkgHP-4.jpg","/images/notes/2026-01-21-DTxcCJOkgHP-5.jpg","/images/notes/2026-01-21-DTxcCJOkgHP-6.jpg"]
 title: "[책 리뷰] 『나는 엄마가 먹여 살렸는데』 (김은화, 딸세포) 『니는 딸이니까 니한테만 말하지』 (김소영·홍아란·박하람, 딸세포)"
 posted: "2026-01-21"
 summary: "몇 년 전, 드라마 취재를 위해 양장점을 하셨던 할머니를 인터뷰한 적이 있다. 사실 취재는 핑계였고 진짜 목적은 할머니와 엄마 사이에 대화 자리를 만드는 것이었다. 내 입장에서는 간접적인 구술생애사"

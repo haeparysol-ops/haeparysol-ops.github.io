@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2025-08-17-DNcg5vIxrbd.jpg
+gallery: ["/images/notes/2025-08-17-DNcg5vIxrbd-1.jpg","/images/notes/2025-08-17-DNcg5vIxrbd-2.jpg"]
 title: "[책 리뷰] 『떠오르는 숨』 (알렉시스 폴린 검스, 접촉면)"
 posted: "2025-08-17"
 summary: "내가 수영을 좋아하는 이유는 숨을 참아야 하기 때문이다."

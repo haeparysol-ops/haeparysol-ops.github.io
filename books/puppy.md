@@ -1,5 +1,7 @@
 ---
-cover: /1f7bf70f8afc2fda.jpg
+cover: /images/books/puppy.jpg
+display_order: 3
+aladin_url: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=364997164
 layout: "book"
 slug: "puppy"
 title: "고양이가 되고 싶은 강아지"

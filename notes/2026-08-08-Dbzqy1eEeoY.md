@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-08-08-Dbzqy1eEeoY.jpg
+gallery: ["/images/notes/2026-08-08-Dbzqy1eEeoY-1.jpg","/images/notes/2026-08-08-Dbzqy1eEeoY-2.jpg","/images/notes/2026-08-08-Dbzqy1eEeoY-3.jpg","/images/notes/2026-08-08-Dbzqy1eEeoY-4.jpg","/images/notes/2026-08-08-Dbzqy1eEeoY-5.jpg","/images/notes/2026-08-08-Dbzqy1eEeoY-6.jpg"]
 title: "[책 리뷰] 『숨은신』 (강병우 외 9인, 히스테리안)"
 posted: "2026-08-08"
 summary: "『숨은신』의 책등에 놓인 빈 괄호에 무엇을 넣어 볼까. 출간기념회에서 이어진 생각들."

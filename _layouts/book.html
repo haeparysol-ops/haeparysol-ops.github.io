@@ -75,13 +75,7 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 <header><nav aria-label="주 메뉴">{% for item in menus %}<a href="/#{{ item }}"{% if item == 'books' %} aria-current="true"{% endif %}>{{ item | upcase }}</a>{% endfor %}</nav></header>
 
 {% assign aladin = page.aladin_url %}
-{% if aladin == nil or aladin == '' %}
-{% case page.slug %}
-{% when 'juniper' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=365897030' %}
-{% when 'slime' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=395356733' %}
-{% when 'puppy' %}{% assign aladin = 'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=364997164' %}
-{% endcase %}
-{% endif %}
+
 {% capture outbound %}<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg>{% endcapture %}
 {% capture stores %}<div class="stores">
 {% if page.print_url contains 'https://' %}<a href="{{ page.print_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="교보문고 (새 창)">교보문고{{ outbound }}</a>{% endif %}

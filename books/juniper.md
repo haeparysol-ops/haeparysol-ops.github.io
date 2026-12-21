@@ -1,5 +1,7 @@
 ---
-cover: /f9f28323506f0160.jpg
+cover: /images/books/juniper.jpg
+display_order: 1
+aladin_url: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=365897030
 layout: "book"
 slug: "juniper"
 title: "노간주나무"

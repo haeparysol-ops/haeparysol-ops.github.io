@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-10-11-DeWzggWEvqY.jpg
+gallery: ["/images/notes/2026-10-11-DeWzggWEvqY-1.jpg","/images/notes/2026-10-11-DeWzggWEvqY-2.jpg","/images/notes/2026-10-11-DeWzggWEvqY-3.jpg","/images/notes/2026-10-11-DeWzggWEvqY-4.jpg","/images/notes/2026-10-11-DeWzggWEvqY-5.jpg","/images/notes/2026-10-11-DeWzggWEvqY-6.jpg"]
 title: "[책 리뷰] 『소설가라는 이상한 직업 2』 (장강명, 유유히)"
 posted: "2026-10-11"
 summary: "소설을 쓰는 일보다 매일 나를 의자에 앉히는 일이 더 어려울 때."

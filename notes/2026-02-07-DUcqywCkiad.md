@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-02-07-DUcqywCkiad.jpg
+gallery: ["/images/notes/2026-02-07-DUcqywCkiad-1.jpg","/images/notes/2026-02-07-DUcqywCkiad-2.jpg","/images/notes/2026-02-07-DUcqywCkiad-3.jpg","/images/notes/2026-02-07-DUcqywCkiad-4.jpg","/images/notes/2026-02-07-DUcqywCkiad-5.jpg","/images/notes/2026-02-07-DUcqywCkiad-6.jpg"]
 title: "[책 리뷰] 『여자』 (김민주, 히스테리안)"
 posted: "2026-02-07"
 summary: "작년 크리스마스 주간에 혼자 워케이션 겸 제주에 갔다가 읽은 책. 히스테리안(@hysterian.public ) 에서 나온 책 <여자>(leftovers)(김민주). 당시 단편소설을 수정하면서 이 "

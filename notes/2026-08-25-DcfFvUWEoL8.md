@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-08-25-DcfFvUWEoL8.jpg
+gallery: ["/images/notes/2026-08-25-DcfFvUWEoL8-1.jpg","/images/notes/2026-08-25-DcfFvUWEoL8-2.jpg","/images/notes/2026-08-25-DcfFvUWEoL8-3.jpg","/images/notes/2026-08-25-DcfFvUWEoL8-4.jpg","/images/notes/2026-08-25-DcfFvUWEoL8-5.jpg","/images/notes/2026-08-25-DcfFvUWEoL8-6.jpg"]
 title: "[책 리뷰] 『아무튼, 사주』 (정홍칼리, 제철소)"
 posted: "2026-08-25"
 summary: "스무 해 전, 처음 찾아간 사주 카페에서 들은 한마디."

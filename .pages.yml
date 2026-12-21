@@ -3,32 +3,37 @@ media:
   output: /images
 content:
   - name: home
-    label: 김해솔 홈페이지
+    label: ABOUT · 작가 소개
     type: file
     path: _data/home.yml
     fields:
-      - { name: line1, label: 첫 화면 문장 1, type: string, required: true }
-      - { name: line2, label: 첫 화면 문장 2, type: string }
-      - { name: line3, label: 첫 화면 문장 3, type: string }
+      - { name: line1, label: "인용문 1 (별도 #home 화면)", type: string, required: true }
+      - { name: line2, label: 인용문 문장 2, type: string }
+      - { name: line3, label: 인용문 문장 3, type: string }
       - { name: book, label: 작품명, type: string, required: true }
       - { name: portrait, label: ABOUT 작가 사진, type: image }
       - { name: roles, label: 활동 분야 (한 줄에 하나씩), type: text }
       - { name: honors, label: 수상 이력 (한 줄에 하나씩), type: text }
-      - { name: email, label: 공개 이메일, type: string }
-      - { name: about, label: 기존 소개글 (비표시 보관용), type: text }
-      - { name: books, label: 도서 안내 (예비 문구), type: text }
-      - { name: works, label: 작품 안내, type: text }
-      - { name: notes, label: 작가의 글 안내, type: text }
-      - { name: news, label: 소식 안내, type: text }
-      - { name: contact, label: 문의 안내, type: text }
+      - { name: about, label: 도서 상세 페이지 공통 작가 소개, type: text }
+      - { name: news, label: NEWS가 비어 있을 때 안내 문구, type: text }
+      - { name: books, type: text, hidden: true }
+      - { name: works, type: text, hidden: true }
+      - { name: notes, type: text, hidden: true }
+      - { name: email, type: string, hidden: true }
+      - { name: contact, type: text, hidden: true }
   - name: books
-    label: 도서 관리
+    label: BOOKS · 도서와 독자 리뷰
     type: collection
     path: books
     filename: "{fields.slug}.md"
+    view:
+      fields: [title, display_order, published_on]
+      primary: title
+      sort: [display_order, published_on]
     fields:
+      - { name: display_order, label: 진열 순서 (작은 숫자부터), type: number, default: 99, required: true }
       - { name: layout, type: string, default: book, hidden: true }
-      - { name: slug, label: 주소용 영문 이름, type: string, required: true }
+      - { name: slug, label: 주소용 영문 이름 (기존 값 유지), type: string, required: true }
       - { name: title, label: 도서명, type: string, required: true }
       - { name: publisher, label: 출판사, type: string, required: true }
       - { name: published_on, label: 종이책 발행일, type: date, required: true }
@@ -38,15 +43,15 @@ content:
       - { name: summary, label: 소개, type: text }
       - { name: cover, label: 표지, type: image }
       - { name: print_url, label: 교보문고 종이책 주소, type: string }
-      - { name: ebook_url, label: 교보문고 전자책 주소, type: string }
+      - { name: ebook_url, label: 전자책 주소 (보관용), type: string }
       - { name: tagline, label: "부제 또는 한 줄 소개", type: text }
       - { name: original_title, label: "원제", type: text }
       - { name: intro, label: "책 소개 본문", type: text }
       - { name: contents, label: "목차", type: text }
-      - { name: author_bio, label: "작가 소개 (비우면 ABOUT 사용)", type: text }
+      - { name: author_bio, label: "작가 소개 (비우면 공통 작가 소개 사용)", type: text }
       - { name: artist_bio, label: "그림 작가 소개", type: text }
       - { name: translator_bio, label: "번역자 소개", type: text }
-      - { name: praise, label: "추천사", type: text }
+      - { name: praise, label: "심사평 또는 추천사", type: text }
       - { name: specs, label: "추가 도서 정보", type: text }
       - { name: yes24_url, label: "예스24 주소", type: string }
       - { name: aladin_url, label: "알라딘 주소", type: string }
@@ -58,34 +63,9 @@ content:
         fields:
           - { name: title, label: 리뷰 제목, type: string, required: true }
           - { name: url, label: 원문 주소, type: string, required: true }
-          - { name: source, label: 출처 및 도서 제공 여부, type: string }
-          - { name: summary, label: 리뷰 미리보기, type: text }
+          - { name: source, label: 표시할 아이디 (네이버는 주소에서 자동 추출), type: string }
+          - { name: summary, label: 리뷰 메모 (목록 미표시), type: text }
           - { name: image, label: 리뷰 사진, type: image }
-  - name: notes
-    label: NOTES · 작가의 글
-    type: collection
-    path: notes
-    filename: '{year}-{month}-{day}-{primary}.md'
-    view:
-      fields: [title, posted]
-      primary: title
-      sort: [posted, title]
-    fields:
-      - { name: external_url, label: 인스타그램 원문 주소, type: string }
-      - { name: layout, type: string, hidden: true, default: entry }
-      - { name: area, type: string, hidden: true, default: notes }
-      - name: series
-        label: 카테고리
-        type: select
-        default: 해파리의 촉수
-        options:
-          values: ["해파리의 촉수", "해파리의 유영"]
-      - { name: title, label: 제목, type: string, required: true }
-      - { name: posted, label: 게시일, type: date, required: true }
-      - { name: summary, label: 목록에 보일 짧은 소개, type: text }
-      - { name: cover, label: 대표 이미지, type: image }
-      - { name: alt, label: 이미지 설명, type: string }
-      - { name: body, label: 본문, type: rich-text, required: true }
   - name: activities
     label: WORKS · 활동 이력
     type: file
@@ -107,7 +87,7 @@ content:
               - { name: url, label: 연결 주소 (내부 경로 또는 https), type: string }
               - { name: detail, label: 장소 및 참여 내용, type: string }
   - name: archive
-    label: WORKS · 상세 페이지
+    label: WORKS · 활동 상세와 NEWS 현장 기록
     type: collection
     path: activities
     format: yaml-frontmatter
@@ -115,6 +95,9 @@ content:
     fields:
       - { name: layout, type: string, hidden: true, default: activity }
       - { name: title, label: 활동명, type: string, required: true }
+      - { name: area, label: 표시 위치, type: select, options: { values: [works, news] } }
+      - { name: news_type, label: NEWS 분류, type: select, options: { values: [인터뷰, 팟캐스트, 기고문, 기타] } }
+      - { name: source, label: 매체 및 회차, type: string }
       - { name: category, label: 분야, type: string }
       - { name: period, label: 행사 시기, type: string }
       - { name: detail, label: 장소 및 참여 내용, type: string }
@@ -148,25 +131,77 @@ content:
     path: news
     filename: '{year}-{month}-{day}-{primary}.md'
     view:
-      fields: [title, posted]
+      fields: [title, news_type, published_on]
       primary: title
       sort: [posted, title]
     fields:
       - name: news_type
-        label: 분류
+        label: 분류 (인터뷰는 기사/인터뷰에 표시)
         type: select
         required: true
         options:
-          values: [팟캐스트, 인터뷰, 기고문]
+          values: [인터뷰, 팟캐스트, 기고문, 기타]
       - { name: source, label: 매체 및 회차, type: string }
       - { name: published_on, label: 원문 발행일, type: date }
+      - { name: thumbnail_align, label: 썸네일 위치, type: select, default: 가운데, options: { values: [왼쪽, 가운데, 오른쪽] } }
       - { name: thumbnail_url, label: 외부 썸네일 주소, type: string }
       - { name: external_url, label: 외부 원문 주소, type: string }
       - { name: layout, type: string, hidden: true, default: entry }
       - { name: area, type: string, hidden: true, default: news }
       - { name: title, label: 제목, type: string, required: true }
-      - { name: posted, label: 게시일, type: date, required: true }
+      - { name: posted, label: 목록 정렬용 날짜, type: date, required: true }
       - { name: summary, label: 목록에 보일 짧은 소개, type: text }
       - { name: cover, label: 대표 이미지, type: image }
       - { name: alt, label: 이미지 설명, type: string }
+      - { name: body, label: 본문 (외부 링크가 있으면 생략 가능), type: rich-text }
+  - name: notes
+    label: NOTES · 작가의 글
+    type: collection
+    path: notes
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, series, posted]
+      primary: title
+      sort: [posted, title]
+    fields:
+      - { name: external_url, label: 인스타그램 원문 주소, type: string }
+      - { name: layout, type: string, hidden: true, default: entry }
+      - { name: area, type: string, hidden: true, default: notes }
+      - name: series
+        label: 카테고리
+        type: select
+        default: 해파리의 촉수
+        options:
+          values: ["해파리의 촉수", "해파리의 유영"]
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: posted, label: 게시일, type: date, required: true }
+      - { name: summary, label: 검색용 설명 (목록에는 본문 첫 4줄 표시), type: text }
+      - { name: cover, label: 대표 이미지, type: image }
+      - name: gallery
+        label: 추가 사진 (대표 이미지 다음에 표시)
+        type: image
+        options:
+          multiple: true
+      - { name: alt, label: 이미지 설명, type: string }
       - { name: body, label: 본문, type: rich-text, required: true }
+  - name: notebooks
+    label: NOTES · 카테고리 표지
+    type: file
+    path: _data/notebooks.yml
+    fields:
+      - { name: first_title, label: 촉수 표지 제목, type: string, required: true }
+      - { name: first_intro, label: 촉수 소개 문구, type: text }
+      - { name: first_cover, label: 촉수 표지 사진, type: image, required: true }
+      - { name: second_title, label: 유영 표지 제목, type: string, required: true }
+      - { name: second_intro, label: 유영 소개 문구, type: text }
+      - { name: second_cover, label: 유영 표지 사진, type: image, required: true }
+  - name: contact
+    label: CONTACT · 연락처와 인스타그램
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: email, label: 공개 이메일, type: string, required: true }
+      - { name: author_ig, label: 작가 인스타그램 주소, type: string }
+      - { name: publisher_ig, label: 출판사 인스타그램 주소, type: string }
+      - { name: location, label: 활동 공간 이름, type: string }
+      - { name: url, label: 공간 홈페이지 주소, type: string }

@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-12-03-DgfHAr5EhfA.jpg
+gallery: ["/images/notes/2026-12-03-DgfHAr5EhfA-1.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-2.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-3.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-4.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-5.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-6.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-7.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-8.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-9.jpg","/images/notes/2026-12-03-DgfHAr5EhfA-10.jpg"]
 title: "[책 리뷰] 『멋진 구석의 세계』 (안지혜, 샘터)"
 posted: "2026-12-03"
 summary: "안지혜의 문장에 가득한 느낌표와 물음표, 그리고 어른에게도 그림책이 필요한 순간들."

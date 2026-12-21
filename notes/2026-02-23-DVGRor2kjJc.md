@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-02-23-DVGRor2kjJc.jpg
+gallery: ["/images/notes/2026-02-23-DVGRor2kjJc-1.jpg","/images/notes/2026-02-23-DVGRor2kjJc-2.jpg","/images/notes/2026-02-23-DVGRor2kjJc-3.jpg","/images/notes/2026-02-23-DVGRor2kjJc-4.jpg"]
 title: "[책 리뷰] 『미쳐 있고 괴상하며 오만하고 똑똑한 여자들』 (하미나, 동아시아)"
 posted: "2026-02-23"
 summary: "작년에 셰어와 한 인터뷰에서 그런 말을 한 적이 있다. 그 어떤 미친 여자가 있더라도 난 그 여자 입장에서 이야기를 쓸 수 있을 것 같다고. 사실 그간 작업했던 혹은 작업중인 드라마의 제목에도 [썅"

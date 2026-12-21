@@ -1,6 +1,9 @@
 ---
 layout: entry
 area: notes
+series: 해파리의 촉수
+cover: /images/notes/2026-09-12-DdLngg-EoXB.jpg
+gallery: ["/images/notes/2026-09-12-DdLngg-EoXB-1.jpg","/images/notes/2026-09-12-DdLngg-EoXB-2.jpg","/images/notes/2026-09-12-DdLngg-EoXB-3.jpg","/images/notes/2026-09-12-DdLngg-EoXB-4.jpg"]
 title: "[책 리뷰] 『이처럼 친밀한 살인자』 (허민숙, 김영사)"
 posted: "2026-09-12"
 summary: "『슬라임도살자 본풀이』 퇴고를 바꾼 한 권의 책과 허민숙 연구관과의 만남."
