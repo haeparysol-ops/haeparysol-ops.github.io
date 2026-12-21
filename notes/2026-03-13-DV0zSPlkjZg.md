@@ -1,13 +1,17 @@
 ---
+external_url: https://www.instagram.com/p/DV0zSPlkjZg/
 layout: entry
 area: notes
 series: 해파리의 촉수
+title: 충분한 애도의 의미 <햄넷><룩백><콩트가 시작된다>
+posted: 2026-03-13
+summary: >-
+  🎬최근에 <햄넷>을 보고 너무 감동해서, 최근에 이 정도로 재밌게 본 작품이 뭐가 있었나 떠올려보다가 작년에 봤던 <룩백>이 생각났다.
+  신기하게도 둘 다 예술로 애도를 하는 이야기구나...그러다 불
 cover: /images/notes/2026-03-13-DV0zSPlkjZg.jpg
-gallery: ["/images/notes/2026-03-13-DV0zSPlkjZg-1.jpg","/images/notes/2026-03-13-DV0zSPlkjZg-2.jpg"]
-title: "[영화 리뷰] <햄넷><룩백>"
-posted: "2026-03-13"
-summary: "🎬최근에 <햄넷>을 보고 너무 감동해서, 최근에 이 정도로 재밌게 본 작품이 뭐가 있었나 떠올려보다가 작년에 봤던 <룩백>이 생각났다. 신기하게도 둘 다 예술로 애도를 하는 이야기구나...그러다 불"
-external_url: "https://www.instagram.com/p/DV0zSPlkjZg/"
+gallery:
+  - /images/notes/2026-03-13-DV0zSPlkjZg-1.jpg
+  - /images/notes/2026-03-13-DV0zSPlkjZg-2.jpg
 ---
 <p>🎬최근에 &lt;햄넷&gt;을 보고 너무 감동해서, 최근에 이 정도로 재밌게 본 작품이 뭐가 있었나 떠올려보다가 작년에 봤던 &lt;룩백&gt;이 생각났다. 신기하게도 둘 다 예술로 애도를 하는 이야기구나...그러다 불현듯 내 인생드라마인 일드 &lt;콩트가 시작된다&gt;도 일종의 애도를 다룬 작품이라는 걸 깨달았음. &lt;햄넷&gt; &lt;룩백&gt;이 개인사를 예술로 애도하는 이야기라면, &lt;콩트가 시작된다&gt;는 개그맨이라는 꿈 자체를 놓아주며 애도하는 이야기.</p>
 
