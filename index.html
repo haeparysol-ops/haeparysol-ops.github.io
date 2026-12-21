@@ -211,7 +211,7 @@ figure{margin-top:32px}
 <ul>
 {% for item in group.items %}
 <li{% if item.period %} class="dated"{% endif %}>
-{% if item.period %}<span class="activity-date">{{ item.period | escape }}</span>{% endif %}
+{% if item.period %}<span class="activity-date">{% if group.heading == '글쓰기·북토크 강연' %}{{ item.period | split: '.' | first | escape }}{% else %}{{ item.period | escape }}{% endif %}</span>{% endif %}
 <span>{% assign prefix = item.url | slice: 0, 8 %}{% if prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %} <span aria-hidden="true">↗</span><span class="sr"> 새 창</span></a>{% else %}{{ item.title | escape }}{% endif %}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
 </li>
 {% endfor %}
