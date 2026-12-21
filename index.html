@@ -116,6 +116,7 @@ figure{margin-top:32px}
 .activity-date{flex:0 0 84px;font-size:13px;font-variant-numeric:tabular-nums;color:#555}
 .activity-group small{display:block;font-size:13px;color:#555;margin-top:2px}
 @media(max-width:720px){.activity-group{grid-template-columns:1fr;padding:21px 0 25px}.activity-group li{gap:9px;font-size:14px}.activity-date{flex-basis:73px;font-size:12px}}
+.activity-group .company-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 </style>
 </head>
 <body>
@@ -205,7 +206,7 @@ figure{margin-top:32px}
 {% for item in group.items %}
 <li{% if item.period %} class="dated"{% endif %}>
 {% if item.period %}<span class="activity-date">{{ item.period | escape }}</span>{% endif %}
-<span>{{ item.title | escape }}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
+<span>{% assign prefix = item.url | slice: 0, 8 %}{% if prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %} <span aria-hidden="true">↗</span><span class="sr"> 새 창</span></a>{% else %}{{ item.title | escape }}{% endif %}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
 </li>
 {% endfor %}
 </ul>

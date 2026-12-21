@@ -95,6 +95,7 @@ content:
             fields:
               - { name: period, label: 연도 또는 날짜, type: string }
               - { name: title, label: 활동명 또는 단체명, type: string, required: true }
+              - { name: url, label: 연결 주소 (https), type: string }
               - { name: detail, label: 장소 및 참여 내용, type: string }
   - name: works
     label: WORKS · 창작 작품
