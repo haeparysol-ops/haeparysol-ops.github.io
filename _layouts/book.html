@@ -60,10 +60,11 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 .hero:has(#reviews)>img{align-self:end}
 .hero:has(#reviews)>div{display:flex;flex-direction:column}
 #reviews{flex:1;display:flex;flex-direction:column}
-.reader-reviews{flex:1;display:flex;flex-direction:column}
-.reader-reviews li{flex:1;display:flex;flex-direction:column;justify-content:center}
-.reader-reviews li:last-child{flex:0;margin-top:auto}
-.reader-reviews li:last-child .row{padding-bottom:0}
+.reader-reviews{flex:1;display:grid;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr)}
+.reader-reviews li{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;position:relative}
+.reader-reviews li+li{border-top:0}
+.reader-reviews li+li:before{content:"";position:absolute;top:calc(50% - 10px);left:0;right:0;border-top:1px solid #eee;pointer-events:none}
+.reader-reviews li .row{padding:6px 0 0}
 .hero:has(#reviews) .press{order:-1;margin:0}
 }
 </style></head><body>
