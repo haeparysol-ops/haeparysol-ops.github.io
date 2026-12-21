@@ -123,7 +123,6 @@ figure{margin-top:32px}
 .activity-group.inline-activity li.dated+li{margin-top:10px}
 @media(max-width:1040px){.activity-list .activity-group{grid-template-columns:1fr;gap:14px}}
 @media(max-width:560px){.inline-activity .activity-date{flex-basis:73px}.activity-group.inline-activity small{font-size:12px}}
-.original-work{font-size:13px;color:#555;margin-left:5px}
 </style>
 </head>
 <body>
@@ -215,7 +214,7 @@ figure{margin-top:32px}
 {% for item in group.items %}
 <li{% if item.period %} class="dated"{% endif %}>
 {% if item.period %}<span class="activity-date">{% if group.heading == '글쓰기·북토크 강연' %}{{ item.period | split: '.' | first | escape }}{% else %}{{ item.period | escape }}{% endif %}</span>{% endif %}
-<span>{% assign prefix = item.url | slice: 0, 8 %}{% assign local_prefix = item.url | slice: 0, 12 %}{% if local_prefix == "/activities/" %}<a class="company-link" href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% elsif prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %} <span aria-hidden="true">↗</span><span class="sr"> 새 창</span></a>{% else %}{{ item.title | escape }}{% endif %}{% if item.detail %}{% if group.heading == '드라마 각본 작업' %} <span class="original-work">{{ item.detail | escape }}</span>{% else %}<small>{{ item.detail | escape }}</small>{% endif %}{% endif %}</span>
+<span>{% assign prefix = item.url | slice: 0, 8 %}{% assign local_prefix = item.url | slice: 0, 12 %}{% if local_prefix == "/activities/" %}<a class="company-link" href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% elsif prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %} <span aria-hidden="true">↗</span><span class="sr"> 새 창</span></a>{% else %}{{ item.title | escape }}{% endif %}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
 </li>
 {% endfor %}
 </ul>
