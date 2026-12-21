@@ -27,7 +27,7 @@ body a,body a .ig-label{text-decoration:none}
 body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
 body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
 </style></head><body>
-<nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}">{{ page.area | upcase }}</a></nav>
+<nav><a href="/">김해솔　KIM HAESOL</a><a href="/#{{ page.area }}{% if page.area == 'notes' and page.series == '해파리의 유영' %}-swim{% endif %}">{{ page.area | upcase }}</a></nav>
 <article><time>{{ page.posted | date: '%Y.%m.%d' }}</time><h1>{{ display_title | escape }}</h1>
 {% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | default: display_title | escape }}">{% endif %}
 {% assign ig_prefix = page.external_url | slice: 0, 26 %}
@@ -47,4 +47,4 @@ fallback?.querySelector('summary').addEventListener('click',()=>watcher.disconne
 <a class="instagram-link" href="{{ page.external_url | escape }}" target="_blank" rel="noopener noreferrer">인스타그램에서 원문 보기</a>
 </div>
 {% else %}{{ content }}{% endif %}
-</article><footer><a href="/#{{ page.area }}">{{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>
+</article><footer><a href="/#{{ page.area }}{% if page.area == 'notes' and page.series == '해파리의 유영' %}-swim{% endif %}">{{ page.area | upcase }} 목록</a>© KIM HAESOL</footer></body></html>

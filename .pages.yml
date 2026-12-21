@@ -71,6 +71,12 @@ content:
       - { name: external_url, label: 인스타그램 원문 주소, type: string }
       - { name: layout, type: string, hidden: true, default: entry }
       - { name: area, type: string, hidden: true, default: notes }
+      - name: series
+        label: 카테고리
+        type: select
+        default: 해파리의 촉수
+        options:
+          values: ["해파리의 촉수", "해파리의 유영"]
       - { name: title, label: 제목, type: string, required: true }
       - { name: posted, label: 게시일, type: date, required: true }
       - { name: summary, label: 목록에 보일 짧은 소개, type: text }

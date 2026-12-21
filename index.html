@@ -149,6 +149,16 @@ body a,body a .ig-label{text-decoration:none}
 body a:is(:hover,:focus-visible),body .profile .social a:is(:hover,:focus-visible) .ig-label,body .activity-group a.company-link:is(:hover,:focus-visible),body .profile address a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible) .caption,body .nlist a:is(:hover,:focus-visible) strong,body a:is(:hover,:focus-visible) .subject{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
 body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visible){text-decoration:none!important}
 
+
+.note-shell{display:grid;grid-template-columns:150px minmax(0,760px);gap:38px;justify-content:center;align-items:start}
+.note-menu{position:sticky;top:36px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:14px;gap:4px}
+.note-menu a{padding:7px 0;color:#737373}
+.note-menu a[aria-current]{color:#111;font-weight:600}
+.note-menu a::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin:0 9px 3px 0}
+.note-menu a[aria-current]::before{background:currentColor}
+.note-shell .notebook{width:100%;min-width:0}
+.note-empty{color:#666;font-size:14px;text-align:center;padding:26px 0}
+@media(max-width:900px){.note-shell{display:block;max-width:760px;margin:auto}.note-menu{position:static;flex-direction:row;gap:18px;margin-bottom:16px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -222,13 +232,25 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% endfor %}
 {% if entries.size == 0 %}<div class="copy">{{ home.news | escape }}</div>{% endif %}
 {% elsif area == "notes" %}
-<div class="notebook">
+<div class="note-shell">
+<aside class="note-menu" aria-label="노트 카테고리">
+<a href="#notes">해파리의 촉수</a>
+<a href="#notes-swim">해파리의 유영</a>
+</aside>
+{% assign series = "notes,notes-swim" | split: "," %}
+{% for group in series %}
+{% if group == "notes-swim" %}
+{% assign group_posts = entries | where: "series", "해파리의 유영" %}
+{% else %}
+{% assign group_posts = entries | where_exp: "entry", "entry.series != '해파리의 유영'" %}
+{% endif %}
+<div class="notebook" data-series="{{ group }}" {% if group == "notes-swim" %}hidden{% endif %}>
 <div class="ncover">
 <div class="njacket" role="img" aria-label="어두운 물속에 촉수를 펼친 해파리"></div>
-<div class="nintro"><h3>해파리의 촉수 : 읽고 본 것들</h3>김해솔 · 총 {{ entries | size }}편<p>나를 통과한 이야기들</p></div>
+<div class="nintro"><h3>{% if group == "notes" %}해파리의 촉수 : 읽고 본 것들{% else %}해파리의 유영{% endif %}</h3>김해솔 · 총 {{ group_posts | size }}편{% if group == "notes" %}<p>나를 통과한 이야기들</p>{% endif %}</div>
 </div>
 <ol class="nlist">
-{% for post in entries %}
+{% for post in group_posts %}
 {% assign thumb = post.url | replace: '/notes/', '/images/notes/' | replace: '.html', '.jpg' %}
 {% assign photo = site.static_files | where: 'path', thumb | first %}
 <li><a href="{{ post.url | escape }}?v={{ site.time | date: '%s' }}">
@@ -240,8 +262,10 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 <time datetime="{{ post.posted | date: '%Y-%m-%d' }}">{{ post.posted | date: "%Y.%m.%d" }}</time></div>
 {% if photo or post.cover %}<img src="{{ post.cover | default: thumb | escape }}" alt="">{% endif %}
 </a></li>
-{% else %}<li>{{ home.notes | escape }}</li>{% endfor %}
+{% else %}<li class="note-empty">아직 등록된 글이 없습니다.</li>{% endfor %}
 </ol></div>
+{% endfor %}
+</div>
 {% else %}
 <div class="activity-list">
 {% for group in site.data.activities.groups %}
@@ -278,7 +302,13 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 <script>
 const sections=[...document.querySelectorAll('main section')];
 function render(){
- const current=sections.find(el=>el.dataset.page===location.hash.slice(1))||document.querySelector('section[data-page="about"]');
+ const route=location.hash.slice(1);
+ const page=route==='notes-swim'?'notes':route;
+ for(const panel of document.querySelectorAll('[data-series]'))panel.hidden=panel.dataset.series!==route;
+ for(const a of document.querySelectorAll('.note-menu a')){
+ if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ const current=sections.find(el=>el.dataset.page===page)||document.querySelector('section[data-page="about"]');
  for(const el of sections)el.hidden=el!==current;
  for(const link of document.querySelectorAll('nav a')){
  if(link.hash==='#'+current.dataset.page)link.setAttribute('aria-current','page');
