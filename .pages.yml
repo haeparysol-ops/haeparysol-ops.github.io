@@ -84,6 +84,7 @@ content:
             fields:
               - { name: period, label: 연도 또는 날짜, type: string }
               - { name: title, label: 활동명 또는 단체명, type: string, required: true }
+              - { name: icon, label: 단체 아이콘 (선택), type: image }
               - { name: url, label: 연결 주소 (내부 경로 또는 https), type: string }
               - { name: detail, label: 장소 및 참여 내용, type: string }
   - name: archive

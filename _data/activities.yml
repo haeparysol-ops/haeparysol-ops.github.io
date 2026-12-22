@@ -90,17 +90,22 @@ groups:
   - heading: 후원·기부
     items:
       - title: 한국여성의전화
+        icon: /images/organizations/hotline.png
         url: https://hotline.or.kr/donation_story/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=173677035&t=board
         detail: 정기후원 · 『슬라임도살자 본풀이』 2쇄 발행 기념
       - title: 성적권리와 재생산정의를 위한 센터 셰어
+        icon: /images/organizations/share.png
         url: /activities/DCgp67HPr8O.html
         detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
       - title: 한국여성민우회
+        icon: /images/organizations/womenlink.png
         url: /activities/DdG6CHPj6_X.html
         detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
       - title: 망원정x
+        icon: /images/organizations/mangwon.png
         url: /activities/DSXd-cGEr-y.html
         detail: 정기후원 · 『노간주나무』 교보문고 스토리대상 수상 기념
       - title: 앨라이 도서전
+        icon: /images/organizations/allybook.png
         url: /activities/Dcx7mSpD9vC.html
         detail: 2025, 2026

@@ -166,6 +166,7 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 [data-series="notes-swim"] .njacket{background-image:url('{{ site.data.notebooks.second_cover | replace: "'", "%27" | replace: " ", "%20" }}');transform:rotate(2deg)}
 .press-grid .tile[data-align="왼쪽"] img{object-position:4% center}
 .press-grid .tile[data-align="오른쪽"] img{object-position:right center}
+.activity-group .org-icon{width:19px;height:19px;object-fit:contain;display:inline-block;vertical-align:-4px;margin:0 7px 0 0}
 </style>
 </head>
 <body>
@@ -286,7 +287,8 @@ body .nlist a:is(:hover,:focus-visible),body .press-grid a:is(:hover,:focus-visi
 {% for item in group.items %}
 <li{% if item.period %} class="dated"{% endif %}>
 {% if item.period %}<span class="activity-date">{% if group.heading == '글쓰기·북토크 강연' %}{{ item.period | split: '.' | first | escape }}{% else %}{{ item.period | escape }}{% endif %}</span>{% endif %}
-<span>{% assign prefix = item.url | slice: 0, 8 %}{% assign local_prefix = item.url | slice: 0, 12 %}{% if local_prefix == "/activities/" %}<a class="company-link" href="{{ item.url | escape }}?v={{ site.time | date: '%s' }}">{{ item.title | escape }}</a>{% elsif prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %}<span class="sr"> 새 창</span></a>{% else %}{{ item.title | escape }}{% endif %}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
+{% capture org_icon %}{% if item.icon and item.icon != '' %}<img class="org-icon" src="{{ item.icon | escape }}" alt="" width="19" height="19">{% endif %}{% endcapture %}
+<span>{% assign prefix = item.url | slice: 0, 8 %}{% assign local_prefix = item.url | slice: 0, 12 %}{% if local_prefix == "/activities/" %}<a class="company-link" href="{{ item.url | escape }}?v={{ site.time | date: '%s' }}">{{ org_icon }}{{ item.title | escape }}</a>{% elsif prefix == "https://" %}<a class="company-link" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ org_icon }}{{ item.title | escape }}{% if item.url contains "youtube.com/" %} · YouTube{% endif %}<span class="sr"> 새 창</span></a>{% else %}{{ org_icon }}{{ item.title | escape }}{% endif %}{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}</span>
 </li>
 {% endfor %}
 </ul>
