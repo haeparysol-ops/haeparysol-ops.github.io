@@ -43,13 +43,13 @@ praise: |-
 yes24_url: https://www.yes24.com/product/goods/147562826
 aladin_url: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=365897030
 reviews:
-  - title: 김해솔 [노간주나무] 리뷰
-    url: https://blog.naver.com/coolsader07/224396838940
+  - title: 노간주나무 - 김해솔 장편소설 책리뷰 | 줄거리 결말 후기 스포주의(경고⭐️)
+    url: https://blog.naver.com/hyuun0_0-/224084501080
     source: 네이버 블로그
-  - title: 첫 페이지부터 흥미로웠던 김해솔의 노간주나무
-    url: https://blog.naver.com/kimmk0144/224205786868
+  - title: "김해솔의 '노간주나무', 가족이라는 이름의 공포 "
+    url: https://blog.naver.com/vj870/224335133231
     source: 네이버 블로그
-  - title: "[짧은 독후감] 노간주 나무 솔직 후기"
-    url: https://blog.naver.com/from_dear_/224205158394
+  - title: "노간주나무 "
+    url: https://blog.naver.com/gimmunggu/224249411711
     source: 네이버 블로그
 ---
