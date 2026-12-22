@@ -8,15 +8,11 @@ published_on: 2025-05-30
 illustrator: 김은기
 isbn: "9791199253001"
 trim_size: 195 × 195 mm
-summary: |-
-  경계 너머, 진짜 나를 찾아가는 따뜻한 여정
-  유튜버 미야옹철(김명철 수의사) 추천작
+summary: 경계 너머, 진짜 나를 찾아가는 따뜻한 여정
 cover: /images/books/puppy.jpg
 print_url: https://product.kyobobook.co.kr/detail/S000216669487
 ebook_url: https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011733465
-tagline: |-
-  경계 너머, 진짜 나를 찾아가는 따뜻한 여정
-  유튜버 미야옹철(김명철 수의사) 추천작
+tagline: 유튜버 미야옹철(김명철 수의사) 추천작
 intro: >-
   ‘난 강아지로 태어났지만 고양이가 되고 싶어.’
 
