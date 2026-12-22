@@ -49,7 +49,7 @@ reviews:
   - title: "김해솔의 '노간주나무', 가족이라는 이름의 공포 "
     url: https://blog.naver.com/vj870/224335133231
     source: 네이버 블로그
-  - title: "노간주나무 "
+  - title: "기괴한데 마음이 벅차올랐던, 노간주나무 "
     url: https://blog.naver.com/gimmunggu/224249411711
     source: 네이버 블로그
 ---
