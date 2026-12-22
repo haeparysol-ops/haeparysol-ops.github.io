@@ -16,6 +16,36 @@ groups:
       - title: Gojip Studio
       - title: OPUS Pictures
       - title: MYUNG FILMS LAB
+  - heading: 글쓰기·북토크 강연
+    items:
+      - period: 2026.12.05
+        title: 타로카드를 활용한 장르소설 쓰기 워크숍(2)
+        url: /activities/Df5qZMQk-Qv.html
+        detail: 책방 알로록
+      - period: 2026.11.16
+        title: 타로카드를 활용한 장르소설 쓰기 워크숍(1)
+        url: /activities/Df191CyoxqZ.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: 2026.04.05
+        title: 각양각책 북페어 〈타로로 나만의 캐릭터 발견하기, 치유의 글쓰기〉 워크숍
+        url: /activities/DWQ1eqaEaQp.html
+        detail: 청년문화공간 JU
+      - period: 2026.02.27
+        title: 출판인을 위한 마음스트레칭
+        url: /activities/DU-vhvyEj18.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: "2026.02"
+        title: 장편소설쓰기 멘토링
+        url: /activities/DUku08nkns4.html
+        detail: 마포출판문화진흥센터(플랫폼P)
+      - period: 2025.09.26
+        title: 김해솔 작가와 함께하는 〈나만의 이야기 쓰는 방법〉
+        url: /activities/DPV3BRokkp4.html
+        detail: 부산도서관
+      - period: 2025.09.21
+        title: RTO365 북페어 〈순환하는 세계〉 『노간주나무』 낭독 & 토크
+        url: /activities/DOlCzdJj86G.html
+        detail: 문화역서울284 RTO
   - heading: 북페어 참가
     items:
       - period: 2027 예정
@@ -57,36 +87,6 @@ groups:
         title: 서울국제도서전
         url: /activities/DLNBapPxIlY.html
         detail: 플랫폼P 공동부스 · 해파리
-  - heading: 글쓰기·북토크 강연
-    items:
-      - period: 2026.12.05
-        title: 타로카드를 활용한 장르소설 쓰기 워크숍(2)
-        url: /activities/Df5qZMQk-Qv.html
-        detail: 책방 알로록
-      - period: 2026.11.16
-        title: 타로카드를 활용한 장르소설 쓰기 워크숍(1)
-        url: /activities/Df191CyoxqZ.html
-        detail: 마포출판문화진흥센터(플랫폼P)
-      - period: 2026.04.05
-        title: 각양각책 북페어 〈타로로 나만의 캐릭터 발견하기, 치유의 글쓰기〉 워크숍
-        url: /activities/DWQ1eqaEaQp.html
-        detail: 청년문화공간 JU
-      - period: 2026.02.27
-        title: 출판인을 위한 마음스트레칭
-        url: /activities/DU-vhvyEj18.html
-        detail: 마포출판문화진흥센터(플랫폼P)
-      - period: "2026.02"
-        title: 장편소설쓰기 멘토링
-        url: /activities/DUku08nkns4.html
-        detail: 마포출판문화진흥센터(플랫폼P)
-      - period: 2025.09.26
-        title: 김해솔 작가와 함께하는 〈나만의 이야기 쓰는 방법〉
-        url: /activities/DPV3BRokkp4.html
-        detail: 부산도서관
-      - period: 2025.09.21
-        title: RTO365 북페어 〈순환하는 세계〉 『노간주나무』 낭독 & 토크
-        url: /activities/DOlCzdJj86G.html
-        detail: 문화역서울284 RTO
   - heading: 후원·기부
     items:
       - title: 한국여성의전화
