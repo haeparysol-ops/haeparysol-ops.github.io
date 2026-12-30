@@ -32,6 +32,7 @@ contents: |-
   Epilogue　새 이야기
   작가의 말
 media_intro: "2025.7. 교보문고 '이달의 책' 선정"
+media_url: "https://event.kyobobook.co.kr/detail/236556"
 praise: |-
   한집에 사는 가족들의 관계가 부딪치면서 가족들만 느끼는 심리적 불안감이 열지 말아야 할 어둡고 잔혹한 과거의 기억까지 들추고 만다.
   — 소설가 서미애
