@@ -53,6 +53,8 @@ content:
       - { name: translator_bio, label: "번역자 소개", type: text }
       - { name: media_intro, label: "언론 보도·선정", type: text }
       - { name: media_url, label: "언론 보도·선정 링크", type: string }
+      - { name: article_text, label: "언론 기사", type: string }
+      - { name: article_url, label: "기사 링크", type: string }
       - { name: award_text, label: "수상 내역", type: string }
       - { name: award_url, label: "수상 기사 링크", type: string }
       - { name: praise, label: "심사평 또는 추천사", type: text }

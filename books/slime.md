@@ -33,6 +33,8 @@ intro: >-
   당신 안의 신은 아직 잠들어 있는가.
 media_intro: "2026.7. 교보문고 '작고 강한 출판사의 색깔 있는 책' 선정"
 media_url: "https://www.instagram.com/haepary_books/p/DbApUEaD6Yd/"
+article_text: "2026.6. 여성신문 [주간 책타래] 불타는 세상 속 팔레스타인 外"
+article_url: "https://www.womennews.co.kr/news/articleView.html?idxno=278965#:~:text=슬라임도살자%20본풀이"
 praise: |-
   “이 ‘굿’문을 읽는 누구나 신바람이 불 것이다. 본풀이 후에는 노래가 이어질 것이다. 그 노래는 어떤 식으로든 흐르고 이어진다.”
   — 정홍칼리 (무당·작가) 추천사 중에서

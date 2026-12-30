@@ -111,10 +111,12 @@ body .reader-reviews a.row:is(:hover,:focus-visible),body .press-grid a:is(:hove
 {% if page.press_url contains 'https://' %}<a class="press" href="{{ page.press_url | escape }}">보도자료</a>{% endif %}
 </div></div>
 {% assign media_text = page.media_intro | strip %}
+{% assign article_text = page.article_text | strip %}
 {% assign award_text = page.award_text | strip %}
-{% if media_text != '' or award_text != '' %}
+{% if media_text != '' or award_text != '' or article_text != '' %}
 <section><h2>언론 보도·선정·수상</h2><div>
 {% if media_text != '' %}{% assign prefix = page.media_url | slice: 0, 8 %}<div class="copy">{% if prefix == "https://" %}<a href="{{ page.media_url | escape }}" target="_blank" rel="noopener noreferrer">{{ media_text | escape }}</a>{% else %}{{ media_text | escape }}{% endif %}</div>{% endif %}
+{% if article_text != '' %}{% assign prefix = page.article_url | slice: 0, 8 %}<div class="copy">{% if prefix == "https://" %}<a href="{{ page.article_url | escape }}" target="_blank" rel="noopener noreferrer">{{ article_text | escape }}</a>{% else %}{{ article_text | escape }}{% endif %}</div>{% endif %}
 {% if award_text != '' %}{% assign prefix = page.award_url | slice: 0, 8 %}<div class="copy">{% if prefix == "https://" %}<a href="{{ page.award_url | escape }}" target="_blank" rel="noopener noreferrer">{{ award_text | escape }}</a>{% else %}{{ award_text | escape }}{% endif %}</div>{% endif %}
 </div></section>
 {% endif %}
