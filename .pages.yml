@@ -51,8 +51,10 @@ content:
       - { name: author_bio, label: "작가 소개 (비우면 공통 작가 소개 사용)", type: text }
       - { name: artist_bio, label: "그림 작가 소개", type: text }
       - { name: translator_bio, label: "번역자 소개", type: text }
-      - { name: media_intro, label: "미디어 소개", type: text }
-      - { name: media_url, label: "미디어 소개 링크", type: string }
+      - { name: media_intro, label: "언론 보도·선정", type: text }
+      - { name: media_url, label: "언론 보도·선정 링크", type: string }
+      - { name: award_text, label: "수상 내역", type: string }
+      - { name: award_url, label: "수상 기사 링크", type: string }
       - { name: praise, label: "심사평 또는 추천사", type: text }
       - { name: specs, label: "추가 도서 정보", type: text }
       - { name: yes24_url, label: "예스24 주소", type: string }
